@@ -3,41 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>极光数字工坊 | 商业独立官网 · 自助报价交互页 · 商业宣传短片</title>
+  <title>极光数字工坊 | 定制官网 · 轻应用App · 业务管理系统 · 效率小工具</title>
   <style>
-    /* 全局重置与强锁定深色主题（不依赖外部CDN，微信浏览器100%深色显示） */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
-    html {
+    html, body {
       background-color: #07080b !important;
       color: #f4f4f6 !important;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
       scroll-behavior: smooth;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: #07080b !important;
-      color: #f4f4f6 !important;
-      line-height: 1.6;
-      overflow-x: hidden;
       background-image: 
-        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.14) 0%, rgba(7, 8, 11, 0) 55%),
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.15) 0%, rgba(7, 8, 11, 0) 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
       background-size: 100% 100%, 36px 36px, 36px 36px;
     }
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+    a { text-decoration: none; color: inherit; }
 
-    /* 通用容器 */
     .container {
       max-width: 1120px;
       margin: 0 auto;
@@ -49,9 +42,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: rgba(7, 8, 11, 0.92);
+      background-color: rgba(7, 8, 11, 0.94);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -66,10 +58,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 16px;
       color: #ffffff;
-      letter-spacing: 0.5px;
     }
 
     .brand-icon {
@@ -82,7 +73,6 @@
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 16px;
     }
 
     .nav-links {
@@ -92,15 +82,13 @@
       color: #a1a1aa;
     }
 
-    .nav-links a:hover {
-      color: #fbbf24;
-    }
+    .nav-links a:hover { color: #fbbf24; }
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
     }
 
-    /* 按钮样式 */
+    /* 按钮 */
     .btn-gold {
       background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
       color: #07080b !important;
@@ -115,12 +103,9 @@
       justify-content: center;
       gap: 6px;
       box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
-      transition: transform 0.15s ease, filter 0.15s ease;
     }
 
-    .btn-gold:active {
-      transform: scale(0.97);
-    }
+    .btn-gold:active { transform: scale(0.97); }
 
     .btn-sm {
       padding: 8px 16px;
@@ -132,7 +117,7 @@
       background-color: #13151c;
       color: #ffffff !important;
       font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 12px 24px;
       font-size: 14px;
@@ -140,27 +125,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: border-color 0.2s ease;
     }
 
-    .btn-outline:hover {
-      border-color: #fbbf24;
-    }
+    .btn-outline:hover { border-color: #fbbf24; }
 
-    /* Hero 首屏区 */
+    /* Hero 首屏 */
     .hero {
-      padding: 48px 0 56px;
+      padding: 44px 0 52px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
       align-items: center;
     }
 
     @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
-        padding: 32px 0 40px;
-        gap: 32px;
+        padding: 28px 0 36px;
       }
     }
 
@@ -175,97 +156,74 @@
       color: #fbbf24;
       font-size: 12px;
       font-weight: 600;
-      margin-bottom: 20px;
-    }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: #fbbf24;
+      margin-bottom: 18px;
     }
 
     .hero-title {
-      font-size: 42px;
+      font-size: 38px;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.2;
       color: #ffffff;
-      margin-bottom: 18px;
-      letter-spacing: -0.5px;
+      margin-bottom: 16px;
     }
 
-    .hero-title span {
-      color: #fbbf24;
-    }
+    .hero-title span { color: #fbbf24; }
 
     @media (max-width: 600px) {
-      .hero-title { font-size: 30px; }
+      .hero-title { font-size: 28px; }
     }
 
     .hero-desc {
       font-size: 15px;
       color: #a1a1aa;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       line-height: 1.75;
     }
 
-    .hero-desc strong {
-      color: #ffffff;
+    .hero-desc strong { color: #ffffff; }
+
+    /* 一目了然的业务速览胶囊 */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      background-color: #13161f;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: #fde68a;
+      font-size: 12px;
       font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 36px;
     }
 
     @media (max-width: 600px) {
       .hero-actions .btn-gold,
-      .hero-actions .btn-outline {
-        width: 100%;
-      }
+      .hero-actions .btn-outline { width: 100%; }
     }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .stat-num {
-      font-size: 24px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .stat-num.gold {
-      color: #fbbf24;
-    }
-
-    .stat-label {
-      font-size: 12px;
-      color: #71717a;
-      margin-top: 2px;
-    }
-
-    /* 首屏右侧图文卡片 */
+    /* 首屏右侧看板 */
     .hero-visual {
       background-color: #11131a;
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 20px;
       padding: 16px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
     }
 
     .hero-img-wrap {
       position: relative;
       border-radius: 14px;
       overflow: hidden;
-      height: 280px;
+      height: 250px;
       background-color: #181b24;
     }
 
@@ -279,7 +237,7 @@
     .hero-img-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(7, 8, 11, 0.92) 0%, rgba(7, 8, 11, 0.15) 60%, transparent 100%);
+      background: linear-gradient(to top, rgba(7, 8, 11, 0.94) 0%, rgba(7, 8, 11, 0.2) 65%, transparent 100%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -287,7 +245,6 @@
     }
 
     .overlay-tag {
-      display: inline-block;
       background-color: #fbbf24;
       color: #07080b;
       font-size: 11px;
@@ -307,12 +264,12 @@
     .hero-mini-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 10px;
       margin-top: 12px;
     }
 
     .mini-box {
-      background-color: #0a0b0f;
+      background-color: #090a0e;
       border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: 12px;
       padding: 12px;
@@ -322,7 +279,7 @@
       font-size: 12px;
       color: #fbbf24;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .mini-box-sub {
@@ -330,15 +287,13 @@
       color: #a1a1aa;
     }
 
-    /* 通用区块标题 */
+    /* 通用区块 */
     .section {
-      padding: 56px 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 52px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .section-head {
-      margin-bottom: 36px;
-    }
+    .section-head { margin-bottom: 32px; }
 
     .section-kicker {
       font-size: 12px;
@@ -350,7 +305,7 @@
     }
 
     .section-title {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 800;
       color: #ffffff;
       margin-bottom: 8px;
@@ -361,14 +316,14 @@
       color: #a1a1aa;
     }
 
-    /* 三大核心业务图文卡片 */
+    /* 四大核心业务网格（2x2 大卡，信息极度清晰） */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 820px) {
       .services-grid { grid-template-columns: 1fr; }
     }
 
@@ -379,15 +334,13 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
     }
 
     .service-img {
       width: 100%;
-      height: 195px;
+      height: 185px;
       position: relative;
       background-color: #181b24;
-      overflow: hidden;
     }
 
     .service-img img {
@@ -401,8 +354,8 @@
       position: absolute;
       top: 12px;
       left: 12px;
-      background-color: rgba(7, 8, 11, 0.85);
-      border: 1px solid rgba(251, 191, 36, 0.4);
+      background-color: rgba(7, 8, 11, 0.88);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: #fbbf24;
       font-size: 11px;
       font-weight: 800;
@@ -420,40 +373,60 @@
 
     .service-title {
       font-size: 19px;
-      font-weight: 700;
+      font-weight: 800;
       color: #ffffff;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .service-desc {
       font-size: 13.5px;
       color: #a1a1aa;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    /* 具体可做清单（让客户秒懂） */
+    .example-box {
+      background-color: #090a0e;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .example-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    .example-items {
+      font-size: 12.5px;
+      color: #e4e4e7;
       line-height: 1.7;
-      margin-bottom: 18px;
     }
 
     .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .tag-item {
       font-size: 11px;
-      color: #e4e4e7;
+      color: #d4d4d8;
       background-color: #1b1e28;
       padding: 4px 10px;
       border-radius: 6px;
     }
 
-    /* 在线自助报价测算器 */
+    /* 自助报价测算器 */
     .calc-box {
       background-color: #11131a;
       border: 1px solid rgba(251, 191, 36, 0.35);
       border-radius: 22px;
-      padding: 32px;
+      padding: 30px;
     }
 
     @media (max-width: 600px) {
@@ -482,9 +455,7 @@
       cursor: pointer;
     }
 
-    .check-card:hover {
-      border-color: rgba(251, 191, 36, 0.5);
-    }
+    .check-card:hover { border-color: rgba(251, 191, 36, 0.5); }
 
     .check-left {
       display: flex;
@@ -501,7 +472,7 @@
 
     .check-name {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       color: #ffffff;
     }
 
@@ -529,19 +500,10 @@
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .total-label {
-      font-size: 12px;
-      color: #a1a1aa;
-    }
+    .total-label { font-size: 12px; color: #a1a1aa; }
+    .total-num { font-size: 34px; font-weight: 800; color: #fbbf24; }
 
-    .total-num {
-      font-size: 34px;
-      font-weight: 800;
-      color: #fbbf24;
-      line-height: 1.2;
-    }
-
-    /* 三档价格锚点套餐 */
+    /* 三档价格套餐 */
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -556,7 +518,7 @@
       background-color: #11131a;
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 20px;
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -580,38 +542,27 @@
       border-radius: 99px;
     }
 
-    .plan-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: #a1a1aa;
-    }
-
-    .price-card.featured .plan-name {
-      color: #fbbf24;
-    }
+    .plan-name { font-size: 14px; font-weight: 700; color: #a1a1aa; }
+    .price-card.featured .plan-name { color: #fbbf24; }
 
     .plan-price {
       font-size: 32px;
       font-weight: 800;
       color: #ffffff;
-      margin: 10px 0 20px;
+      margin: 10px 0 18px;
     }
 
-    .plan-price span {
-      font-size: 13px;
-      font-weight: 400;
-      color: #71717a;
-    }
+    .plan-price span { font-size: 13px; font-weight: 400; color: #71717a; }
 
     .plan-features {
       list-style: none;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
     }
 
     .plan-features li {
       font-size: 13.5px;
       color: #d4d4d8;
-      margin-bottom: 12px;
+      margin-bottom: 11px;
       display: flex;
       align-items: flex-start;
       gap: 8px;
@@ -623,7 +574,6 @@
       font-weight: 800;
     }
 
-    /* 页脚 */
     .footer {
       padding: 36px 0;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -644,9 +594,7 @@
       padding: 20px;
     }
 
-    .modal-backdrop.active {
-      display: flex;
-    }
+    .modal-backdrop.active { display: flex; }
 
     .modal-card {
       background-color: #13151d;
@@ -672,18 +620,8 @@
       margin: 0 auto 14px;
     }
 
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .modal-desc {
-      font-size: 13px;
-      color: #a1a1aa;
-      margin-bottom: 16px;
-    }
+    .modal-title { font-size: 18px; font-weight: 700; color: #ffffff; margin-bottom: 8px; }
+    .modal-desc { font-size: 13px; color: #a1a1aa; margin-bottom: 16px; }
 
     .wx-box {
       background-color: #07080b;
@@ -709,165 +647,204 @@
         <span>AURORA · 极光数字工坊</span>
       </div>
       <nav class="nav-links">
-        <a href="#services">三大核心业务</a>
-        <a href="#calculator">自助报价测算</a>
-        <a href="#pricing">透明套餐</a>
+        <a href="#services">能帮您做什么</a>
+        <a href="#calculator">在线算价</a>
+        <a href="#pricing">打包套餐</a>
       </nav>
-      <button onclick="copyWechat()" class="btn-gold btn-sm">联系获取行业样板</button>
+      <button onclick="copyWechat()" class="btn-gold btn-sm">加微信看演示案例</button>
     </div>
   </header>
 
-  <!-- 首屏 Hero 区域 -->
   <main class="container">
+    <!-- 首屏区域：大白话秒懂定位 -->
     <section class="hero">
       <div>
-        <div class="badge">
-          <span class="dot"></span>
-          <span>AI 工程流交付 · 当天上线 · 零服务器年费</span>
-        </div>
+        <div class="badge">● AI 极速定制 · 当天可用 · 零服务器年费</div>
         <h1 class="hero-title">
-          帮实体店与创业者<br />
-          <span>半天搭齐线上获客门面</span>
+          定制网站 · 手机轻应用<br />
+          <span>业务小系统 & 效率工具</span>
         </h1>
         <p class="hero-desc">
-          告别动辄上万的传统外包与繁琐年费。专注为中小商家一站式交付<strong>转化型手机独立官网、行业自助报价交互页</strong>与<strong>1分钟商业宣传短片</strong>，微信内点开即用，直接提升私域成交率。
+          不花冤枉钱找传统外包，不交昂贵软件年费。专注为实体店、工作室与创业团队，快速定制<strong>品牌官网、免上架手机桌面 App、内部业务管理系统、自动报价小工具</strong>及<strong>商业宣传短片</strong>。
         </p>
-        <div class="hero-actions">
-          <button onclick="copyWechat()" class="btn-gold">一键复制微信 · 看行业演示 →</button>
-          <a href="#calculator" class="btn-outline">在线测算定制预算</a>
+
+        <!-- 一眼看清的四大标签 -->
+        <div class="quick-pills">
+          <span class="pill">① 品牌官网 / 桌面轻应用App</span>
+          <span class="pill">② 定制业务管理系统</span>
+          <span class="pill">③ 行业自动报价 / 效率小工具</span>
+          <span class="pill">④ 1分钟宣传短片 + 海报</span>
         </div>
-        <div class="stats-row">
-          <div>
-            <div class="stat-num">24h</div>
-            <div class="stat-label">最快当天部署上线</div>
-          </div>
-          <div>
-            <div class="stat-num gold">¥0</div>
-            <div class="stat-label">后续云端托管年费</div>
-          </div>
-          <div>
-            <div class="stat-num">2.4x</div>
-            <div class="stat-label">交互报价页平均转化提升</div>
-          </div>
+
+        <div class="hero-actions">
+          <button onclick="copyWechat()" class="btn-gold">一键复制微信 · 免费发行业样板 →</button>
+          <a href="#calculator" class="btn-outline">在线勾选算报价</a>
         </div>
       </div>
 
-      <!-- 首屏右侧高清图文展示框 -->
+      <!-- 首屏右侧视觉图 -->
       <div class="hero-visual">
         <div class="hero-img-wrap">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="商业数据与数字门面展示" />
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="商业系统与网页界面" />
           <div class="hero-img-overlay">
-            <span class="overlay-tag">ALL-IN-ONE DIGITAL KIT</span>
-            <div class="overlay-text">独立官网 + 交互报价器 + 商业宣传短片一体化交付</div>
+            <span class="overlay-tag">FAST DELIVERY · 极速交付</span>
+            <div class="overlay-text">手机 / 电脑双端通用 · 可直接生成手机桌面独立图标</div>
           </div>
         </div>
         <div class="hero-mini-grid">
           <div class="mini-box">
-            <div class="mini-box-title">⚡ 微信内秒开加载</div>
-            <div class="mini-box-sub">全球 CDN 静态托管，手机/电脑全适配</div>
+            <div class="mini-box-title">📱 免应用商店审核</div>
+            <div class="mini-box-sub">支持添加到手机桌面，像原生 App 一样点开即用</div>
           </div>
           <div class="mini-box">
-            <div class="mini-box-title">🎯 一次性买断制</div>
-            <div class="mini-box-sub">无需每年续费昂贵 SaaS 模板年费</div>
+            <div class="mini-box-title">💰 一次性买断无年费</div>
+            <div class="mini-box-sub">告别动辄几千一年的 SaaS 模板续费套路</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 三大核心业务（图文并茂） -->
+    <!-- 四大核心业务（大白话 + 具体能做什么清单） -->
     <section id="services" class="section">
       <div class="section-head">
-        <div class="section-kicker">Core Services</div>
-        <h2 class="section-title">三大核心业务范围</h2>
-        <p class="section-sub">砍掉繁琐冗余功能，只做真正能帮老板省钱、提升私域成单率的硬核交付物</p>
+        <div class="section-kicker">What We Build</div>
+        <h2 class="section-title">我们具体能为您定制什么？</h2>
+        <p class="section-sub">全部按您的实际业务流程量身定制，交付即用，无需懂技术</p>
       </div>
 
       <div class="services-grid">
         <!-- 业务 1 -->
         <article class="service-card">
-          <div>
-            <div class="service-img">
-              <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="手机端独立官网展示" />
-              <span class="service-num">01 / 获客门面</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=800&q=80" alt="品牌官网与手机桌面轻应用" />
+            <span class="service-num">业务 01</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">品牌官网 & 手机桌面轻应用（Web App）</h3>
+              <p class="service-desc">
+                替代传统昂贵官网与繁琐原生 App。微信内点击秒开，支持一键添加到客户手机桌面生成独立图标，无需经过应用商店漫长审核。
+              </p>
+              <div class="example-box">
+                <div class="example-label">常见定制案例：</div>
+                <div class="example-items">
+                  • 实体门店/工作室品牌展示官网（带一键加微信）<br />
+                  • 手机桌面端预约下单轻应用（免下载安装）<br />
+                  • 招商加盟 / 线下活动宣传招募落地页
+                </div>
+              </div>
             </div>
-            <div class="service-body">
-              <div>
-                <h3 class="service-title">转化型手机独立官网</h3>
-                <p class="service-desc">
-                  专为实体门店、工作室、个人 IP 打造的移动端展示落地页。支持朋友圈与私域直接转发，内置一键复制微信号、服务价目表与案例展示，免费云端部署上线。
-                </p>
-              </div>
-              <div class="tag-list">
-                <span class="tag-item">零服务器年费</span>
-                <span class="tag-item">微信内秒开</span>
-                <span class="tag-item">一键加微弹窗</span>
-              </div>
+            <div class="tag-list">
+              <span class="tag-item">零服务器年费</span>
+              <span class="tag-item">手机桌面独立图标</span>
+              <span class="tag-item">微信内秒开</span>
             </div>
           </div>
         </article>
 
         <!-- 业务 2 -->
         <article class="service-card">
-          <div>
-            <div class="service-img">
-              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="行业自助报价交互系统" />
-              <span class="service-num">02 / 成交利器</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=800&q=80" alt="定制轻量化业务管理系统" />
+            <span class="service-num">业务 02</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">定制轻量化业务管理系统</h3>
+              <p class="service-desc">
+                嫌大厂 ERP 系统太贵太难用？按您的团队习惯定制极简内部管理系统，手机和电脑随时登录管理数据，告别混乱的 Excel 表格。
+              </p>
+              <div class="example-box">
+                <div class="example-label">常见定制案例：</div>
+                <div class="example-items">
+                  • 客户跟进登记与销售进度管理看板（轻量 CRM）<br />
+                  • 门店库存出入库统计 / 订单核销后台<br />
+                  • 员工排班表、业绩统计与提成自动核算系统
+                </div>
+              </div>
             </div>
-            <div class="service-body">
-              <div>
-                <h3 class="service-title">行业自助报价 / 测算交互页</h3>
-                <p class="service-desc">
-                  适合全屋定制装修、美业套餐、财税咨询、电商利润测算。客户在手机上点选参数或拖动滑块即可实时算出总价，取代传统枯燥报价单，直接促进私域成交。
-                </p>
-              </div>
-              <div class="tag-list">
-                <span class="tag-item">自定义计价公式</span>
-                <span class="tag-item">实时滑块运算</span>
-                <span class="tag-item">提升2.4倍转化</span>
-              </div>
+            <div class="tag-list">
+              <span class="tag-item">手机电脑同步看</span>
+              <span class="tag-item">数据云端实时保存</span>
+              <span class="tag-item">操作简单零学习成本</span>
             </div>
           </div>
         </article>
 
         <!-- 业务 3 -->
         <article class="service-card">
-          <div>
-            <div class="service-img">
-              <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="商业宣传短片与海报视觉" />
-              <span class="service-num">03 / 视觉溢价</span>
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="定制化效率与报价小工具" />
+            <span class="service-num">业务 03</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">定制化报价器 & 效率小工具</h3>
+              <p class="service-desc">
+                把您日常重复计算、繁琐查询的流程做成专属小工具，既能发给客户自助算价促成交，也能放电脑后台自动帮您抓取整理数据。
+              </p>
+              <div class="example-box">
+                <div class="example-label">常见定制案例：</div>
+                <div class="example-items">
+                  • 装修/全屋定制/美业套餐自助报价计算器<br />
+                  • 电商/跨境卖家实时利润与运费测算工具<br />
+                  • 本地 AI 浏览器自动化脚本（自动采集竞品/填表）
+                </div>
+              </div>
             </div>
-            <div class="service-body">
-              <div>
-                <h3 class="service-title">1分钟商业宣传短片 + 配套海报</h3>
-                <p class="service-desc">
-                  定制 1 分钟左右品牌/产品宣传短视频（含分镜脚本、高质感视觉画面与配音），搭配同色系朋友圈长图与小红书 3:4 吸睛封面，全网统一高级视觉调性。
-                </p>
+            <div class="tag-list">
+              <span class="tag-item">自定义计价公式</span>
+              <span class="tag-item">浏览器自动化提效</span>
+              <span class="tag-item">提升私域成单率</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 业务 4 -->
+        <article class="service-card">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80" alt="商业宣传短片与海报视觉" />
+            <span class="service-num">业务 04</span>
+          </div>
+          <div class="service-body">
+            <div>
+              <h3 class="service-title">1分钟商业宣传短片 + 品牌海报</h3>
+              <p class="service-desc">
+                做好网站和系统后，为您配齐高质感宣发物料。统一全网视觉形象，直接用于朋友圈转发、抖音/视频号引流与小红书种草。
+              </p>
+              <div class="example-box">
+                <div class="example-label">常见定制案例：</div>
+                <div class="example-items">
+                  • 1分钟企业/产品/门店宣传短视频（含配音字幕）<br />
+                  • 朋友圈 9:16 招商活动长图 & 品牌主视觉海报<br />
+                  • 小红书 / 抖音高点击率 3:4 封面视觉套装
+                </div>
               </div>
-              <div class="tag-list">
-                <span class="tag-item">1080P高清成片</span>
-                <span class="tag-item">统一品牌视觉</span>
-                <span class="tag-item">社媒引流必备</span>
-              </div>
+            </div>
+            <div class="tag-list">
+              <span class="tag-item">1080P 高清成片</span>
+              <span class="tag-item">多尺寸社媒适配</span>
+              <span class="tag-item">24小时极速出片</span>
             </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- 在线自助报价计算器 -->
+    <!-- 在线自助报价测算器 -->
     <section id="calculator" class="section">
       <div class="calc-box">
-        <div class="section-kicker">Interactive Demo</div>
+        <div class="section-kicker">Cost Estimator</div>
         <h2 class="section-title">在线自助定制算价</h2>
-        <p class="section-sub">勾选您需要的业务模块，实时生成一次性买断总价（此交互功能亦可直接定制给您的客户使用）</p>
+        <p class="section-sub">勾选您需要定制的项目，实时生成一次性买断参考总价（无任何后续年费）</p>
 
         <div class="calc-grid">
           <label class="check-card">
             <div class="check-left">
               <input type="checkbox" value="499" onchange="calcTotal()" class="srv-check" checked />
               <div>
-                <div class="check-name">转化型手机独立官网</div>
-                <div class="check-note">包云端免费部署上线，无年费</div>
+                <div class="check-name">品牌官网 / 手机桌面轻应用</div>
+                <div class="check-note">支持添加到手机桌面图标，包免费部署上线</div>
               </div>
             </div>
             <div class="check-price">¥499</div>
@@ -877,8 +854,8 @@
             <div class="check-left">
               <input type="checkbox" value="599" onchange="calcTotal()" class="srv-check" />
               <div>
-                <div class="check-name">行业自助报价 / 测算交互页</div>
-                <div class="check-note">支持自定义公式与套餐选配</div>
+                <div class="check-name">行业自助报价器 / 自动化小工具</div>
+                <div class="check-note">自定义算价公式 或 本地浏览器自动化部署</div>
               </div>
             </div>
             <div class="check-price">¥599</div>
@@ -886,24 +863,24 @@
 
           <label class="check-card">
             <div class="check-left">
-              <input type="checkbox" value="499" onchange="calcTotal()" class="srv-check" />
+              <input type="checkbox" value="1299" onchange="calcTotal()" class="srv-check" />
               <div>
-                <div class="check-name">1分钟商业宣传短片 + 3张海报</div>
-                <div class="check-note">分镜剪辑成片 + 朋友圈/小红书封面</div>
+                <div class="check-name">定制轻量化业务管理系统</div>
+                <div class="check-note">客户登记/库存/订单/排班数据看板（含云端存储）</div>
               </div>
             </div>
-            <div class="check-price">¥499</div>
+            <div class="check-price">¥1,299</div>
           </label>
 
           <label class="check-card">
             <div class="check-left">
-              <input type="checkbox" value="300" onchange="calcTotal()" class="srv-check" />
+              <input type="checkbox" value="499" onchange="calcTotal()" class="srv-check" />
               <div>
-                <div class="check-name">企业独立域名绑定与解析</div>
-                <div class="check-note">绑定专属品牌域名，提升专业背书</div>
+                <div class="check-name">1分钟商业宣传短片 + 3张海报</div>
+                <div class="check-note">含分镜剪辑配音 + 朋友圈/小红书配套封面</div>
               </div>
             </div>
-            <div class="check-price">¥300</div>
+            <div class="check-price">¥499</div>
           </label>
         </div>
 
@@ -917,68 +894,67 @@
       </div>
     </section>
 
-    <!-- 透明打包套餐（三档价格锚点） -->
+    <!-- 透明打包套餐 -->
     <section id="pricing" class="section">
       <div class="section-head">
         <div class="section-kicker">Pricing Packages</div>
         <h2 class="section-title">透明打包方案</h2>
-        <p class="section-sub">一次性买断，无任何隐形续费，所有套餐均赠送 2 次免费细节微调</p>
+        <p class="section-sub">明码标价，一次性买断无套路，所有方案均包含免费细节微调</p>
       </div>
 
       <div class="pricing-grid">
         <!-- 套餐 1 -->
         <div class="price-card">
           <div>
-            <div class="plan-name">引流基础款</div>
+            <div class="plan-name">单品破冰款</div>
             <div class="plan-price">¥499 <span>/ 一次性买断</span></div>
             <ul class="plan-features">
-              <li>手机端品牌独立落地页（包上线）</li>
-              <li>或 单一行业自助报价器（二选一）</li>
-              <li>内置一键复制微信号转化弹窗</li>
-              <li>免费云端静态托管，零服务器年费</li>
+              <li>品牌独立官网 / 手机桌面轻应用</li>
+              <li>或 行业自助报价器 / 自动化小工具</li>
+              <li>或 1分钟宣传短片+3张海报（三选一）</li>
+              <li>免费云端部署上线，零服务器年费</li>
             </ul>
           </div>
-          <button onclick="copyWechat()" class="btn-outline" style="width: 100%;">咨询基础款</button>
+          <button onclick="copyWechat()" class="btn-outline" style="width: 100%;">咨询单品定制</button>
         </div>
 
-        <!-- 套餐 2（主推锚点） -->
+        <!-- 套餐 2 -->
         <div class="price-card featured">
           <span class="ribbon">老板首选 · 省 ¥298</span>
           <div>
-            <div class="plan-name">主力利润款 · 门面三件套</div>
+            <div class="plan-name">获客门面三件套</div>
             <div class="plan-price">¥1,299 <span>/ 全包</span></div>
             <ul class="plan-features">
-              <li>手机/电脑自适应品牌独立官网</li>
-              <li>定制行业自助报价 / 测算交互页</li>
-              <li>3张同色系商业引流海报（朋友圈+小红书）</li>
-              <li>免费提供 2 次细节文案与样式微调</li>
+              <li>品牌独立官网 + 手机桌面轻应用</li>
+              <li>定制行业自助报价 / 效率小工具</li>
+              <li>3张同色系引流海报（朋友圈+小红书）</li>
+              <li>免费提供 2 次细节修改微调</li>
             </ul>
           </div>
-          <button onclick="copyWechat()" class="btn-gold" style="width: 100%;">立即预约主力套餐</button>
+          <button onclick="copyWechat()" class="btn-gold" style="width: 100%;">立即预约门面套装</button>
         </div>
 
         <!-- 套餐 3 -->
         <div class="price-card">
           <div>
-            <div class="plan-name">旗舰全包款</div>
-            <div class="plan-price">¥1,999 <span>/ 全包</span></div>
+            <div class="plan-name">全栈系统旗舰版</div>
+            <div class="plan-price">¥2,499 <span>/ 全包</span></div>
             <ul class="plan-features">
-              <li>包含主力利润款全部交付内容</li>
-              <li>定制 1 分钟商业宣传短片（含分镜配音）</li>
-              <li>支持绑定企业独立品牌域名</li>
-              <li>赠送私域运营效率小工具部署指导</li>
+              <li>定制轻量化业务管理系统（含数据库）</li>
+              <li>品牌官网 + 手机桌面轻应用全套</li>
+              <li>1分钟商业宣传短片 + 3张配套海报</li>
+              <li>支持绑定企业独立域名 + 优先技术支持</li>
             </ul>
           </div>
-          <button onclick="copyWechat()" class="btn-outline" style="width: 100%;">咨询旗舰定制</button>
+          <button onclick="copyWechat()" class="btn-outline" style="width: 100%;">咨询系统旗舰定制</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 页脚 -->
   <footer class="footer">
     <div class="container">
-      <p>© 2026 AURORA · 极光数字工坊 · 专注高转化独立网页、自助报价交互系统与商业视觉包装</p>
+      <p>© 2026 AURORA · 极光数字工坊 · 定制网站 · 手机轻应用 · 业务管理系统 · 效率小工具</p>
     </div>
   </footer>
 
@@ -987,14 +963,14 @@
     <div class="modal-card">
       <div class="modal-icon">✓</div>
       <div class="modal-title">微信号已自动复制</div>
-      <div class="modal-desc">请打开微信粘贴添加好友，备注【定制咨询】，第一时间发送您所在行业的演示样板：</div>
+      <div class="modal-desc">请打开微信粘贴添加好友，备注【定制咨询】，第一时间发您对应行业演示样板：</div>
       <div class="wx-box" id="wxText">JiguangAI_2026</div>
       <button onclick="closeModal()" class="btn-gold" style="width: 100%;">我知道了，去微信添加</button>
     </div>
   </div>
 
   <script>
-    // 把这里替换成你的真实接单微信号
+    // 替换为你的真实接单微信号
     const WECHAT_ID = "JiguangAI_2026";
 
     function calcTotal() {
