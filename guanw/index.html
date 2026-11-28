@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>极光数字工坊 · AI 商业官网 / 交互工具 / 宣传短片 / 自动化部署</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    body {
+      background-color: #050507;
+      color: #f4f4f6;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 顶部细腻环境光 */
+    .ambient-glow {
+      background: radial-gradient(ellipse 60% 40% at 50% -10%, rgba(245, 158, 11, 0.16), transparent 70%);
+    }
+
+    /* 高级玻璃拟态卡片 */
+    .bento-card {
+      background: linear-gradient(180deg, rgba(24, 24, 29, 0.72) 0%, rgba(14, 14, 18, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* 标题金属质感渐变 */
+    .text-champagne {
+      background: linear-gradient(135deg, #ffffff 10%, #fde68a 55%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* 按钮流光交互 */
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #09090b;
+      font-weight: 600;
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.25);
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 35px rgba(245, 158, 11, 0.45);
+      filter: brightness(1.05);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* 网格背景纹理 */
+    .bg-grid {
+      background-size: 32px 32px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-grid ambient-glow min-h-screen selection:bg-amber-500 selection:text-black">
+
+  <!-- 极简悬浮导航栏 -->
+  <nav class="sticky top-0 z-40 border-b border-white/[0.06] bg-[#050507]/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-black font-black text-sm shadow-md">
+          A
+        </div>
+        <span class="font-bold tracking-wide text-white text-base">AURORA · 极光数字工坊</span>
+      </div>
+      <div class="hidden md:flex items-center gap-8 text-xs text-zinc-400 font-medium">
+        <a href="#showcase" class="hover:text-white transition">核心交付物</a>
+        <a href="#estimator" class="hover:text-white transition">在线算价</a>
+        <a href="#packages" class="hover:text-white transition">打包方案</a>
+      </div>
+      <button onclick="copyWechat()" class="btn-primary text-xs px-4 py-2 rounded-full">
+        获取行业样板
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 首屏：左文右图高级结构 -->
+  <section class="max-w-6xl mx-auto px-5 pt-14 pb-16 md:pt-20 md:pb-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <!-- 左侧核心价值主张 -->
+      <div class="lg:col-span-6 text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-xs text-amber-300 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          <span>AI 工程流驱动 · 当天极速交付 · 零服务器年费</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.12] text-white mb-6">
+          为实体与创业者<br />
+          打造<span class="text-champagne">高转化数字门面</span>
+        </h1>
+
+        <p class="text-zinc-400 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+          摒弃动辄上万的传统外包与繁琐年费。一站式为您交付<strong class="text-zinc-200 font-medium">手机端品牌官网、自助报价器、1分钟宣传短片</strong>与<strong class="text-zinc-200 font-medium">浏览器自动化提效工具</strong>。
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3.5">
+          <button onclick="copyWechat()" class="btn-primary px-7 py-3.5 rounded-xl text-sm flex items-center justify-center gap-2">
+            <span>一键复制微信 · 看手机演示</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+          <a href="#estimator" class="px-7 py-3.5 rounded-xl text-sm font-medium text-zinc-200 bg-white/[0.04] border border-white/[0.1] hover:bg-white/[0.08] transition text-center">
+            在线测算定制预算
+          </a>
+        </div>
+
+        <!-- 数据背书栏 -->
+        <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/[0.06]">
+          <div>
+            <div class="text-2xl font-bold text-white">24h</div>
+            <div class="text-xs text-zinc-500 mt-1">最快当天部署上线</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-amber-400">¥0</div>
+            <div class="text-xs text-zinc-500 mt-1">后续云端托管年费</div>
+          </div>
+          <div>
+            <div class="text-2xl font-bold text-white">100%</div>
+            <div class="text-xs text-zinc-500 mt-1">手机/电脑双端自适应</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧：拟真“全套交付物”立体视觉样机 -->
+      <div class="lg:col-span-6 relative">
+        <div class="absolute -inset-4 bg-amber-500/10 blur-3xl rounded-full pointer-events-none"></div>
+        
+        <div class="bento-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+          <!-- 模拟浏览器顶部栏 -->
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
+            </div>
+            <div class="px-3 py-1 rounded-md bg-black/50 border border-white/[0.05] text-[11px] text-zinc-400 font-mono">
+              https://your-brand.pages.dev
+            </div>
+            <span class="text-[10px] text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">● 已上线</span>
+          </div>
+
+          <!-- 内部图文可视化拼贴 -->
+          <div class="grid grid-cols-12 gap-3.5">
+            <!-- 左侧手机端官网界面预览 -->
+            <div class="col-span-5 bg-zinc-950 rounded-2xl p-3 border border-white/[0.07] flex flex-col justify-between">
+              <div>
+                <div class="w-full h-24 rounded-xl bg-gradient-to-br from-amber-500/30 via-amber-900/20 to-zinc-900 border border-amber-500/20 p-2.5 flex flex-col justify-end mb-3">
+                  <span class="text-[9px] text-amber-300 uppercase tracking-wider">Brand Landing</span>
+                  <div class="text-xs font-bold text-white leading-tight">高端品牌手机官网</div>
+                </div>
+                <div class="space-y-1.5">
+                  <div class="h-2 w-4/5 bg-zinc-800 rounded"></div>
+                  <div class="h-2 w-3/5 bg-zinc-800/70 rounded"></div>
+                </div>
+              </div>
+              <div class="mt-4 pt-2.5 border-t border-white/[0.05] flex items-center justify-between">
+                <span class="text-[10px] text-zinc-400">一键复制微信</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500 text-black text-[9px] font-bold">秒开</span>
+              </div>
+            </div>
+
+            <!-- 右侧：视频宣传片 + 自动报价系统预览 -->
+            <div class="col-span-7 flex flex-col gap-3.5">
+              <!-- 宣传片播放器视觉 -->
+              <div class="bg-zinc-950 rounded-2xl p-3.5 border border-white/[0.07] relative overflow-hidden">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-semibold text-white">1分钟企业宣传短片 + 海报</span>
+                  <span class="text-[10px] text-amber-400">1080P 高清</span>
+                </div>
+                <div class="h-16 rounded-xl bg-gradient-to-r from-zinc-900 via-amber-950/30 to-zinc-900 border border-white/[0.05] flex items-center justify-center relative">
+                  <div class="w-8 h-8 rounded-full bg-amber-500/90 text-black flex items-center justify-center shadow-lg">
+                    <svg class="w-3.5 h-3.5 ml-0.5" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                  </div>
+                  <div class="absolute bottom-1.5 left-2.5 right-2.5 h-1 bg-zinc-800 rounded-full overflow-hidden">
+                    <div class="w-2/3 h-full bg-amber-400"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 自动报价与RPA自动化面板 -->
+              <div class="bg-zinc-950 rounded-2xl p-3.5 border border-white/[0.07]">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-semibold text-white">自助报价器 & 自动化流</span>
+                  <span class="text-[10px] text-emerald-400">运行中</span>
+                </div>
+                <div class="flex items-end justify-between">
+                  <div>
+                    <div class="text-[10px] text-zinc-500">客户实时测算总额</div>
+                    <div class="text-lg font-extrabold text-amber-400">¥ 12,800</div>
+                  </div>
+                  <div class="flex gap-1 items-end h-8">
+                    <span class="w-1.5 h-3 bg-zinc-700 rounded-sm"></span>
+                    <span class="w-1.5 h-5 bg-zinc-600 rounded-sm"></span>
+                    <span class="w-1.5 h-4 bg-amber-500/60 rounded-sm"></span>
+                    <span class="w-1.5 h-8 bg-amber-400 rounded-sm"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 四大业务 Bento Grid（图文并茂卡片） -->
+  <section id="showcase" class="max-w-6xl mx-auto px-5 py-16 border-t border-white/[0.06]">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+      <div>
+        <span class="text-xs font-semibold tracking-widest text-amber-400 uppercase">Capabilities</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">四大核心业务与交付实景</h2>
+      </div>
+      <p class="text-zinc-400 text-xs sm:text-sm max-w-md">
+        每一项服务均提供真实可交互、可直接用于商业投放的成品文件，告别半成品模板。
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- 卡片 1：品牌手机官网 -->
+      <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <!-- 视觉预览图框 -->
+          <div class="h-44 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/[0.06] p-4 mb-6 relative overflow-hidden flex items-center justify-center">
+            <!-- 模拟双手机屏展示 -->
+            <div class="w-32 h-36 bg-zinc-950 border border-zinc-700/80 rounded-xl p-2.5 shadow-2xl -rotate-3 translate-y-2">
+              <div class="w-10 h-1.5 bg-amber-400 rounded mb-2"></div>
+              <div class="text-[10px] font-bold text-white mb-1">轻奢美业官网</div>
+              <div class="h-12 rounded bg-amber-500/10 border border-amber-500/20 mb-2"></div>
+              <div class="w-full py-1 rounded bg-amber-500 text-black text-[8px] font-bold text-center">立即预约到店</div>
+            </div>
+            <div class="w-32 h-36 bg-zinc-900 border border-amber-500/40 rounded-xl p-2.5 shadow-2xl rotate-3 -ml-4 translate-y-4">
+              <div class="w-10 h-1.5 bg-emerald-400 rounded mb-2"></div>
+              <div class="text-[10px] font-bold text-white mb-1">全屋定制展厅</div>
+              <div class="grid grid-cols-2 gap-1 mb-2">
+                <div class="h-10 rounded bg-zinc-800"></div>
+                <div class="h-10 rounded bg-zinc-800"></div>
+              </div>
+              <div class="w-full py-1 rounded bg-white text-black text-[8px] font-bold text-center">一键复制微信</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono text-amber-400">01</span>
+            <h3 class="text-xl font-bold text-white">品牌手机官网 & 获客落地页</h3>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            专为门店、工作室、个人 IP 打造高颜值展示页。微信内点击链接秒开，集成一键复制微信号、项目价目表与案例轮播，免费云端部署上线。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">零服务器年费</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">微信内丝滑打开</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">支持绑定独立域名</span>
+        </div>
+      </div>
+
+      <!-- 卡片 2：行业自动报价器 -->
+      <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <!-- 视觉预览图框 -->
+          <div class="h-44 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/[0.06] p-4 mb-6 flex flex-col justify-center">
+            <div class="bg-zinc-950/90 border border-white/[0.08] rounded-xl p-3.5 max-w-xs mx-auto w-full shadow-xl">
+              <div class="flex justify-between text-[11px] text-zinc-400 mb-1.5">
+                <span>房屋面积滑块测算</span>
+                <span class="text-amber-400 font-bold">120 ㎡</span>
+              </div>
+              <div class="w-full h-2 bg-zinc-800 rounded-full mb-3 relative">
+                <div class="w-3/5 h-full bg-amber-500 rounded-full"></div>
+                <div class="w-3.5 h-3.5 bg-white rounded-full absolute top-1/2 left-[60%] -translate-y-1/2 -translate-x-1/2 shadow"></div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-zinc-800">
+                <span class="text-[10px] text-zinc-500">预估全包方案价</span>
+                <span class="text-base font-extrabold text-white">¥ 86,400</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono text-amber-400">02</span>
+            <h3 class="text-xl font-bold text-white">行业自助报价器 & 交互小工具</h3>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            适合装修、美业、电商利润测算、财税咨询。客户在手机上拖动滑块或点选项目即可实时算出总价，取代传统枯燥报价单，成单率翻倍。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">自定义计价公式</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">实时动态运算</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">一键生成报价明细</span>
+        </div>
+      </div>
+
+      <!-- 卡片 3：1分钟企业宣传片 & 海报 -->
+      <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <!-- 视觉预览图框 -->
+          <div class="h-44 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/[0.06] p-4 mb-6 flex items-center justify-center gap-3">
+            <!-- 竖版海报样机 -->
+            <div class="w-20 h-32 rounded-xl bg-gradient-to-b from-amber-500/20 to-zinc-900 border border-amber-500/30 p-2 flex flex-col justify-between">
+              <span class="text-[8px] text-amber-300 font-bold">3:4 封面</span>
+              <div class="text-[9px] font-bold text-white leading-tight">品牌视觉主海报</div>
+            </div>
+            <!-- 横版宣传片样机 -->
+            <div class="w-44 h-28 rounded-xl bg-zinc-950 border border-white/[0.1] p-2.5 flex flex-col justify-between relative">
+              <div class="flex justify-between items-center">
+                <span class="text-[9px] text-zinc-400">商业宣传片 · 01:00</span>
+                <span class="w-2 h-2 rounded-full bg-red-500"></span>
+              </div>
+              <div class="self-center w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white text-xs">
+                ▶
+              </div>
+              <div class="flex gap-1">
+                <span class="h-1 flex-1 bg-amber-400 rounded"></span>
+                <span class="h-1 flex-1 bg-zinc-700 rounded"></span>
+                <span class="h-1 flex-1 bg-zinc-700 rounded"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono text-amber-400">03</span>
+            <h3 class="text-xl font-bold text-white">1分钟企业宣传片 & 商业海报套装</h3>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            定制 1 分钟左右品牌/产品宣传视频（含分镜脚本、视觉画面与配音），搭配同色系朋友圈长图与小红书 3:4 吸睛封面，全网统一高级视觉调性。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">1080P 高清成片</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">多尺寸社媒适配</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">黑金/极简多风格</span>
+        </div>
+      </div>
+
+      <!-- 卡片 4：AI 浏览器自动化部署 -->
+      <div class="bento-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between">
+        <div>
+          <!-- 视觉预览图框 -->
+          <div class="h-44 rounded-2xl bg-gradient-to-br from-zinc-900 to-black border border-white/[0.06] p-4 mb-6 flex flex-col justify-center">
+            <div class="bg-zinc-950 border border-white/[0.08] rounded-xl p-3 font-mono text-[10px] space-y-2 max-w-xs mx-auto w-full">
+              <div class="flex items-center justify-between text-zinc-400">
+                <span>[Agent Space #1]</span>
+                <span class="text-emerald-400">● 后台静默运行</span>
+              </div>
+              <div class="text-zinc-300">✓ 自动采集 128 条行业竞品数据</div>
+              <div class="text-zinc-300">✓ 自动导出 Excel 汇总报表</div>
+              <div class="text-amber-400">⚡ 前台鼠标零占用，节省 2.5 小时</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-xs font-mono text-amber-400">04</span>
+            <h3 class="text-xl font-bold text-white">AI 浏览器自动化 & 运营提效部署</h3>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+            远程配置本地 AI 浏览器自动化工作流，在后台独立空间自动抓取竞品数据、批量整理表格、辅助社媒日常运营，不抢鼠标，替团队节省人力。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">远程一对一跑通</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">继承现有登录态</span>
+          <span class="text-[11px] px-2.5 py-1 rounded-md bg-white/[0.04] text-zinc-300">后台隔离不干扰工作</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 交互式报价测算器 -->
+  <section id="estimator" class="max-w-4xl mx-auto px-5 py-14">
+    <div class="bento-card rounded-3xl p-6 sm:p-10 border-amber-500/30">
+      <div class="text-center max-w-lg mx-auto mb-8">
+        <span class="text-xs font-semibold tracking-widest text-amber-400 uppercase">Interactive Estimator</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">在线自助定制算价</h2>
+        <p class="text-zinc-400 text-xs sm:text-sm mt-2">
+          勾选您需要的功能模块，实时查看一次性买断参考价格（此交互功能亦可定制给您的客户）
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8">
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:border-amber-500/50 transition">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="399" onchange="calcTotal()" class="service-check w-4 h-4 accent-amber-500 rounded" checked />
+            <div>
+              <div class="text-sm font-semibold text-white">手机/电脑自适应品牌官网</div>
+              <div class="text-xs text-zinc-500">包云端部署上线，零年费</div>
+            </div>
+          </div>
+          <span class="text-amber-400 font-bold text-sm">¥399</span>
+        </label>
+
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:border-amber-500/50 transition">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="499" onchange="calcTotal()" class="service-check w-4 h-4 accent-amber-500 rounded" />
+            <div>
+              <div class="text-sm font-semibold text-white">行业自助报价/测算器</div>
+              <div class="text-xs text-zinc-500">支持自定义公式与滑块交互</div>
+            </div>
+          </div>
+          <span class="text-amber-400 font-bold text-sm">¥499</span>
+        </label>
+
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:border-amber-500/50 transition">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="399" onchange="calcTotal()" class="service-check w-4 h-4 accent-amber-500 rounded" />
+            <div>
+              <div class="text-sm font-semibold text-white">1分钟宣传片 + 3张海报</div>
+              <div class="text-xs text-zinc-500">统一品牌高质感视觉包装</div>
+            </div>
+          </div>
+          <span class="text-amber-400 font-bold text-sm">¥399</span>
+        </label>
+
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] cursor-pointer hover:border-amber-500/50 transition">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" value="299" onchange="calcTotal()" class="service-check w-4 h-4 accent-amber-500 rounded" />
+            <div>
+              <div class="text-sm font-semibold text-white">AI 浏览器自动化部署</div>
+              <div class="text-xs text-zinc-500">远程环境配置 + 跑通演示</div>
+            </div>
+          </div>
+          <span class="text-amber-400 font-bold text-sm">¥299</span>
+        </label>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-white/[0.08] gap-4">
+        <div class="text-center sm:text-left">
+          <div class="text-xs text-zinc-400">预估一次性买断总价（无后续维护年费）</div>
+          <div class="text-3xl sm:text-4xl font-extrabold text-champagne mt-1">¥ <span id="totalPrice">399</span></div>
+        </div>
+        <button onclick="copyWechat()" class="btn-primary w-full sm:w-auto px-8 py-3.5 rounded-xl text-sm">
+          发送选配方案 · 预约当天交付
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 推荐打包套餐 -->
+  <section id="packages" class="max-w-6xl mx-auto px-5 py-14 border-t border-white/[0.06]">
+    <div class="text-center max-w-xl mx-auto mb-12">
+      <span class="text-xs font-semibold tracking-widest text-amber-400 uppercase">Packages</span>
+      <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">透明打包方案</h2>
+      <p class="text-zinc-400 text-xs sm:text-sm mt-2">按需选择单品破冰或全套基建打包，所有方案均支持 2 次免费细节微调</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- 套餐 1 -->
+      <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-sm font-medium text-zinc-400">单品破冰体验版</div>
+          <div class="text-3xl font-extrabold text-white mt-2 mb-5">¥299 <span class="text-xs font-normal text-zinc-500">/ 起</span></div>
+          <ul class="text-xs sm:text-sm text-zinc-300 space-y-3 mb-8">
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 3张同色系高质感商业海报</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 或 1套本地浏览器自动化部署</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 24小时内极速交付可用</li>
+          </ul>
+        </div>
+        <button onclick="copyWechat()" class="w-full py-3 rounded-xl text-xs font-semibold bg-white/[0.06] text-white hover:bg-white/[0.12] transition">
+          咨询单品定制
+        </button>
+      </div>
+
+      <!-- 套餐 2（主推） -->
+      <div class="bento-card rounded-3xl p-7 border-amber-500/60 relative flex flex-col justify-between shadow-2xl shadow-amber-500/10">
+        <span class="absolute -top-3 right-6 bg-gradient-to-r from-amber-400 to-amber-600 text-black text-[11px] font-bold px-3 py-0.5 rounded-full">
+          老板首选 · 立省 ¥200
+        </span>
+        <div>
+          <div class="text-sm font-semibold text-amber-400">门店门面三件套</div>
+          <div class="text-3xl font-extrabold text-white mt-2 mb-5">¥999 <span class="text-xs font-normal text-zinc-400">/ 全包</span></div>
+          <ul class="text-xs sm:text-sm text-zinc-200 space-y-3 mb-8">
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 手机/电脑自适应品牌官网（包上线）</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 1分钟品牌/产品定制宣传短片</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 3张配套引流海报（朋友圈+小红书）</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 免费提供 2 次细节修改微调</li>
+          </ul>
+        </div>
+        <button onclick="copyWechat()" class="btn-primary w-full py-3 rounded-xl text-xs">
+          立即预约全套交付
+        </button>
+      </div>
+
+      <!-- 套餐 3 -->
+      <div class="bento-card rounded-3xl p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-sm font-medium text-zinc-400">获客增长旗舰版</div>
+          <div class="text-3xl font-extrabold text-white mt-2 mb-5">¥1,999 <span class="text-xs font-normal text-zinc-500">/ 全包</span></div>
+          <ul class="text-xs sm:text-sm text-zinc-300 space-y-3 mb-8">
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 门面三件套全部交付物</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 专属行业在线自助报价/测算器</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 1套竞品监控/运营自动化工作流</li>
+            <li class="flex items-center gap-2"><span class="text-amber-400">✓</span> 支持绑定企业独立域名</li>
+          </ul>
+        </div>
+        <button onclick="copyWechat()" class="w-full py-3 rounded-xl text-xs font-semibold bg-white/[0.06] text-white hover:bg-white/[0.12] transition">
+          咨询旗舰定制
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="max-w-6xl mx-auto px-5 py-10 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+    <div>© 2026 AURORA · 极光数字工坊 · All Rights Reserved.</div>
+    <div>专注轻量化极速建站 · 商业视觉包装 · 浏览器自动化提效</div>
+  </footer>
+
+  <!-- 微信复制成功弹窗 -->
+  <div id="toast" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm px-4">
+    <div class="bg-[#111115] border border-amber-500/40 rounded-3xl p-7 max-w-xs w-full text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center mx-auto mb-4 text-xl font-bold border border-amber-500/30">
+        ✓
+      </div>
+      <h4 class="text-lg font-bold text-white mb-1.5">微信号已自动复制</h4>
+      <p class="text-xs text-zinc-400 mb-5 leading-relaxed">
+        请打开微信粘贴添加好友，备注<span class="text-amber-300">【定制咨询】</span>，第一时间发您对应行业演示样板：
+      </p>
+      <div class="bg-black/60 border border-white/[0.1] rounded-xl py-2.5 px-4 text-amber-400 font-mono text-sm mb-5 select-all" id="wxIdText">
+        JiguangAI_2026
+      </div>
+      <button onclick="closeToast()" class="btn-primary w-full py-2.5 rounded-xl text-xs">
+        打开微信去添加
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // 替换为你的接单微信号
+    const WECHAT_ID = "JiguangAI_2026";
+
+    function calcTotal() {
+      const checks = document.querySelectorAll('.service-check');
+      let sum = 0;
+      checks.forEach(item => {
+        if (item.checked) {
+          sum += parseInt(item.value, 10);
+        }
+      });
+      document.getElementById('totalPrice').innerText = sum.toLocaleString();
+    }
+
+    function copyWechat() {
+      document.getElementById('wxIdText').innerText = WECHAT_ID;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(WECHAT_ID).catch(() => {});
+      }
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+    }
+
+    function closeToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
