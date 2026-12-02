@@ -8,133 +8,153 @@
 <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <style>
   :root {
-    --bg: #F4F6F9;
-    --surface: #FFFFFF;
-    --surface-sub: #F8FAFC;
-    --border: #E2E8F0;
-    --border-hover: #CBD5E1;
-    --primary: #2563EB;
-    --primary-hover: #1D4ED8;
-    --primary-soft: #EFF6FF;
-    --green: #059669;
-    --green-soft: #ECFDF5;
-    --red: #DC2626;
-    --text: #0F172A;
-    --text-sec: #475569;
+    --bg: #090A0F;
+    --surface: #12141C;
+    --surface-sub: #181B26;
+    --border: #272C3D;
+    --border-hover: #D97706;
+    --gold: #F59E0B;
+    --gold-bright: #FBBF24;
+    --gold-dim: rgba(245, 158, 11, 0.14);
+    --primary: #F59E0B;
+    --primary-hover: #D97706;
+    --primary-soft: rgba(245, 158, 11, 0.14);
+    --green: #10B981;
+    --green-soft: rgba(16, 185, 129, 0.14);
+    --red: #F87171;
+    --text: #F8FAFC;
+    --text-sec: #CBD5E1;
     --text-muted: #94A3B8;
-    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
-    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.65);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
 
   /* ==================== 顶部导航栏 ==================== */
   header {
-    background: var(--surface); border-bottom: 1px solid var(--border); height: 60px; padding: 0 20px;
+    background: rgba(15, 17, 24, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border); height: 60px; padding: 0 20px;
     display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50;
     box-shadow: var(--shadow-sm);
   }
   .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .back-home-btn {
-    display: none; align-items: center; gap: 4px; background: var(--primary-soft); color: var(--primary);
-    border: 1px solid #BFDBFE; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+    display: none; align-items: center; gap: 4px; background: var(--gold-dim); color: var(--gold-bright);
+    border: 1px solid rgba(245, 158, 11, 0.4); padding: 6px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
     cursor: pointer; white-space: nowrap;
   }
   .brand-trigger { display: flex; align-items: center; gap: 9px; cursor: pointer; }
   .logo-box {
-    width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg, #1E293B, #2563EB);
-    color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #FBBF24 0%, #B45309 100%);
+    color: #090A0F; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.35);
   }
-  .brand-title { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; }
+  .brand-title { font-size: 16px; font-weight: 800; color: var(--text); white-space: nowrap; letter-spacing: 0.2px; }
+  .brand-title .gold-accent { color: var(--gold-bright); }
   .privacy-pill {
-    display: inline-flex; align-items: center; gap: 5px; background: var(--green-soft); color: var(--green);
-    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid #A7F3D0; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px; background: var(--green-soft); color: #34D399;
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(16, 185, 129, 0.35); white-space: nowrap;
   }
   .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .nav-btn {
-    background: var(--surface); color: var(--text-sec); border: 1px solid var(--border); padding: 7px 12px;
-    border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    background: var(--surface-sub); color: var(--text-sec); border: 1px solid var(--border); padding: 7px 12px;
+    border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s;
   }
-  .nav-btn:hover { background: var(--surface-sub); color: var(--text); }
+  .nav-btn:hover { background: #222634; color: var(--gold-bright); border-color: rgba(245, 158, 11, 0.45); }
+  .wechat-chip {
+    background: rgba(245, 158, 11, 0.12); color: var(--gold-bright); border: 1px solid rgba(245, 158, 11, 0.42);
+    padding: 6px 11px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .wechat-chip:hover { background: rgba(245, 158, 11, 0.22); }
   .free-pill-btn {
-    background: var(--green-soft); color: var(--green); border: 1px solid #6EE7B7; padding: 7px 13px;
-    border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap;
+    background: linear-gradient(135deg, #FBBF24, #D97706); color: #090A0F; border: none; padding: 7px 13px;
+    border-radius: 99px; font-size: 12px; font-weight: 800; white-space: nowrap;
   }
 
-  @media (max-width: 768px) {
-    header { height: 54px; padding: 0 14px; }
+  @media (max-width: 860px) {
+    header { height: 54px; padding: 0 12px; }
     .privacy-pill, .desktop-only-nav, .brand-sub-hide { display: none !important; }
-    .free-pill-btn { padding: 6px 11px; font-size: 11.5px; }
+    .free-pill-btn { padding: 6px 10px; font-size: 11px; }
+    .wechat-chip { padding: 6px 9px; font-size: 11px; }
   }
 
   /* ==================== 首页视图 ==================== */
   #homeView { display: flex; flex-direction: column; flex: 1; }
   .hero-banner {
-    background: radial-gradient(circle at 50% 0%, #1E293B 0%, #0F172A 80%);
-    color: #fff; padding: 40px 18px 52px; text-align: center;
+    background: radial-gradient(ellipse at 50% -10%, rgba(245, 158, 11, 0.22) 0%, #11131B 52%, #090A0F 100%);
+    color: #fff; padding: 42px 18px 54px; text-align: center; border-bottom: 1px solid var(--border);
   }
   .hero-inner { max-width: 980px; margin: 0 auto; }
   .hero-tag {
-    display: inline-block; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(52, 211, 153, 0.35);
-    color: #6EE7B7; font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 99px; margin-bottom: 14px;
+    display: inline-block; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.4);
+    color: var(--gold-bright); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 99px; margin-bottom: 14px;
   }
-  .hero-h1 { font-size: 32px; font-weight: 800; line-height: 1.3; margin-bottom: 10px; }
+  .hero-h1 {
+    font-size: 32px; font-weight: 800; line-height: 1.3; margin-bottom: 10px;
+    background: linear-gradient(90deg, #FFFFFF 0%, #FDE68A 55%, #F59E0B 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
   @media (max-width: 640px) { .hero-h1 { font-size: 22px; } }
   .typing-wrap {
-    min-height: 34px; font-size: 19px; font-weight: 700; color: #38BDF8; margin-bottom: 12px;
+    min-height: 34px; font-size: 18.5px; font-weight: 700; color: #FBBF24; margin-bottom: 12px;
     display: flex; align-items: center; justify-content: center;
   }
-  @media (max-width: 640px) { .typing-wrap { font-size: 14.5px; min-height: 26px; } }
-  .cursor-blink { display: inline-block; width: 2.5px; height: 19px; background: #34D399; margin-left: 4px; animation: blink 0.85s infinite; }
+  @media (max-width: 640px) { .typing-wrap { font-size: 14px; min-height: 26px; } }
+  .cursor-blink { display: inline-block; width: 2.5px; height: 19px; background: #F59E0B; margin-left: 4px; animation: blink 0.85s infinite; }
   @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
-  .hero-desc { color: #94A3B8; font-size: 14px; max-width: 620px; margin: 0 auto 22px; line-height: 1.65; }
+  .hero-desc { color: var(--text-sec); font-size: 14px; max-width: 650px; margin: 0 auto 22px; line-height: 1.65; }
   .hero-cta-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
   .btn-hero-main {
-    background: var(--primary); color: #fff; border: none; padding: 13px 26px; border-radius: 10px;
-    font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.42);
+    background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); color: #090A0F; border: none; padding: 13px 26px; border-radius: 10px;
+    font-size: 14.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    box-shadow: 0 6px 24px rgba(245, 158, 11, 0.35);
   }
+  .btn-hero-main:hover { filter: brightness(1.06); }
   .btn-hero-sub {
-    background: rgba(255,255,255,0.08); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255, 255, 255, 0.05); color: #F8FAFC; border: 1px solid rgba(251, 191, 36, 0.28);
     padding: 13px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 600; cursor: pointer;
   }
+  .btn-hero-sub:hover { border-color: var(--gold-bright); background: rgba(245, 158, 11, 0.1); }
 
   .steps-guide {
-    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; max-width: 720px; margin: 18px auto 28px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 16px;
+    display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; max-width: 740px; margin: 18px auto 28px;
+    background: rgba(18, 20, 28, 0.85); border: 1px solid rgba(245, 158, 11, 0.22); border-radius: 12px; padding: 10px 16px;
   }
-  .step-pill { font-size: 12.5px; color: #E2E8F0; display: flex; align-items: center; gap: 6px; font-weight: 600; }
+  .step-pill { font-size: 12.5px; color: #F1F5F9; display: flex; align-items: center; gap: 6px; font-weight: 600; }
   .step-num {
-    width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: #fff;
-    font-size: 11px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+    width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #FBBF24, #D97706); color: #090A0F;
+    font-size: 11px; display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
   }
 
   .fan-showcase {
     display: flex; justify-content: center; align-items: flex-end; gap: 12px; max-width: 960px; margin: 0 auto; flex-wrap: wrap;
   }
   .fan-card {
-    width: 174px; height: 230px; border-radius: 12px; background: #fff; color: #0F172A;
-    padding: 9px; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.42); text-align: left;
-    display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s; cursor: pointer;
+    width: 174px; height: 230px; border-radius: 12px; background: #161923; color: #F8FAFC;
+    border: 1px solid #2A3042; padding: 9px; box-shadow: 0 18px 38px rgba(0, 0, 0, 0.65); text-align: left;
+    display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.25s, border-color 0.25s; cursor: pointer;
   }
-  .fan-card:hover { transform: translateY(-10px) scale(1.04) rotate(0deg) !important; z-index: 15; }
+  .fan-card:hover { transform: translateY(-10px) scale(1.04) rotate(0deg) !important; z-index: 15; border-color: var(--gold-bright); }
   .fan-c1 { transform: rotate(-6deg) translateY(14px); }
   .fan-c2 { transform: rotate(-3deg) translateY(5px); }
-  .fan-c3 { transform: rotate(0deg) translateY(-4px); border: 2px solid #38BDF8; }
+  .fan-c3 { transform: rotate(0deg) translateY(-4px); border: 1.5px solid var(--gold-bright); }
   .fan-c4 { transform: rotate(3deg) translateY(5px); }
   .fan-c5 { transform: rotate(6deg) translateY(14px); }
   @media (max-width: 900px) { .fan-card { transform: none !important; width: 46%; max-width: 172px; height: 205px; } }
   .fan-top-bar { display: flex; justify-content: space-between; align-items: center; }
-  .fan-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; color: #fff; }
-  .fan-try-tip { font-size: 10px; color: var(--primary); font-weight: 700; }
-  .fan-img-wrap { flex: 1; margin: 7px 0; border-radius: 7px; overflow: hidden; background: #E2E8F0; }
+  .fan-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; color: #090A0F; background: var(--gold-bright); }
+  .fan-try-tip { font-size: 10px; color: var(--gold-bright); font-weight: 700; }
+  .fan-img-wrap { flex: 1; margin: 7px 0; border-radius: 7px; overflow: hidden; background: #0B0D13; border: 1px solid #222738; }
   .fan-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .fan-foot { font-size: 11px; font-weight: 700; color: #334155; display: flex; justify-content: space-between; }
+  .fan-foot { font-size: 11px; font-weight: 700; color: var(--text-sec); display: flex; justify-content: space-between; }
 
   .features-section { max-width: 1140px; margin: 0 auto; padding: 38px 18px; width: 100%; }
   .sec-heading { text-align: center; margin-bottom: 26px; }
-  .sec-heading h2 { font-size: 22px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+  .sec-heading h2 { font-size: 22px; font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; }
   .sec-heading p { font-size: 13.5px; color: var(--text-sec); }
 
   .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -142,26 +162,41 @@
   .feat-box {
     background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-sm);
   }
+  .feat-box:hover { border-color: rgba(245, 158, 11, 0.45); }
   .feat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 19px; margin-bottom: 12px; }
-  .feat-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .feat-box h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
   .feat-box p { font-size: 13px; color: var(--text-sec); line-height: 1.6; }
 
+  .contact-banner {
+    margin-top: 20px; background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(18, 20, 28, 0.95));
+    border: 1px solid rgba(251, 191, 36, 0.45); border-radius: 12px; padding: 14px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .contact-banner-title { font-size: 13.5px; font-weight: 800; color: var(--gold-bright); }
+  .contact-banner-sub { font-size: 12.5px; color: var(--text-sec); margin-top: 2px; }
+  .wechat-copy-btn {
+    background: linear-gradient(135deg, #FBBF24, #D97706); color: #090A0F; border: none;
+    padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
   .safety-notice {
-    margin-top: 20px; background: var(--surface); border: 1px solid #CBD5E1; border-left: 4px solid var(--green);
+    margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--gold);
     border-radius: 10px; padding: 14px 16px; font-size: 12.5px; color: var(--text-sec); line-height: 1.7;
   }
   .drop-bar-home {
-    margin-top: 22px; background: var(--surface); border: 2px dashed #93C5FD; border-radius: 16px;
-    padding: 28px 18px; text-align: center; cursor: pointer;
+    margin-top: 22px; background: var(--surface); border: 2px dashed rgba(245, 158, 11, 0.55); border-radius: 16px;
+    padding: 28px 18px; text-align: center; cursor: pointer; transition: background 0.15s;
   }
+  .drop-bar-home:hover { background: rgba(245, 158, 11, 0.06); }
 
   /* ==================== 专业三栏工作台 ==================== */
   #editorView {
-    display: none; flex: 1; grid-template-columns: 265px 1fr 380px; gap: 14px;
+    display: none; flex: 1; grid-template-columns: 265px minmax(0, 1fr) 380px; gap: 14px;
     padding: 14px 18px; max-width: 1580px; width: 100%; margin: 0 auto;
   }
 
   .panel {
+    min-width: 0; max-width: 100%;
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     box-shadow: var(--shadow-sm); display: flex; flex-direction: column; overflow: hidden;
   }
@@ -169,69 +204,77 @@
     padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex;
     justify-content: space-between; align-items: center; background: var(--surface-sub); gap: 8px;
   }
-  .panel-title { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel-title { font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
   .btn-primary {
-    background: var(--primary); color: #fff; border: none; padding: 8px 14px; border-radius: 8px;
-    font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%); color: #090A0F; border: none; padding: 8px 14px; border-radius: 8px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
+  .btn-primary:hover { filter: brightness(1.06); }
   .btn-secondary {
-    background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 7px 12px;
+    background: var(--surface-sub); color: var(--text); border: 1px solid var(--border); padding: 7px 12px;
     border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
+  .btn-secondary:hover { border-color: rgba(245, 158, 11, 0.45); color: var(--gold-bright); }
 
   .add-bar { padding: 9px; border-bottom: 1px solid var(--border); display: flex; gap: 6px; }
   .thumb-list { flex: 1; max-height: 580px; overflow-y: auto; padding: 9px; display: flex; flex-direction: column; gap: 7px; }
   .thumb-card {
     display: flex; align-items: center; gap: 8px; padding: 6px; border-radius: 8px;
-    border: 1.5px solid var(--border); cursor: pointer; background: var(--surface);
+    border: 1.5px solid var(--border); cursor: pointer; background: var(--surface-sub); min-width: 0;
   }
-  .thumb-card.active { border-color: var(--primary); background: var(--primary-soft); }
+  .thumb-card.active { border-color: var(--gold-bright); background: rgba(245, 158, 11, 0.12); }
   .thumb-card.bypassed { opacity: 0.55; }
   .thumb-pic {
-    width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: #E2E8F0; flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 6px; object-fit: cover; background: #0B0D13; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center; font-size: 17px;
   }
   .thumb-meta { flex: 1; min-width: 0; }
   .thumb-name { font-size: 11.5px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .thumb-tag { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
-  .thumb-actions { display: flex; align-items: center; gap: 3px; }
-  .thumb-mini-btn { font-size: 11px; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--border); background: #fff; cursor: pointer; }
+  .thumb-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+  .thumb-mini-btn { font-size: 11px; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--border); background: #1E2230; color: var(--text-sec); cursor: pointer; }
 
+  /* 预览区域严格居中且不溢出裁切 */
   .canvas-area {
-    flex: 1; min-height: 360px; display: flex; align-items: center; justify-content: center; padding: 14px;
-    background-color: #F8FAFC;
-    background-image: linear-gradient(45deg, #E2E8F0 25%, transparent 25%),
-                      linear-gradient(-45deg, #E2E8F0 25%, transparent 25%),
-                      linear-gradient(45deg, transparent 75%, #E2E8F0 75%),
-                      linear-gradient(-45deg, transparent 75%, #E2E8F0 75%);
+    flex: 1; min-height: 280px; width: 100%; max-width: 100%; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; padding: 14px;
+    background-color: #0D0F16;
+    background-image: linear-gradient(45deg, #171A25 25%, transparent 25%),
+                      linear-gradient(-45deg, #171A25 25%, transparent 25%),
+                      linear-gradient(45deg, transparent 75%, #171A25 75%),
+                      linear-gradient(-45deg, transparent 75%, #171A25 75%);
     background-size: 20px 20px;
     background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     position: relative;
   }
-  canvas#mainCanvas { max-width: 100%; max-height: 520px; border-radius: 4px; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.14); cursor: move; }
+  canvas#mainCanvas {
+    display: block; margin: 0 auto;
+    max-width: 100%; max-height: 520px; width: auto; height: auto;
+    border-radius: 4px; box-shadow: 0 10px 32px rgba(0, 0, 0, 0.75); cursor: move;
+  }
 
   .touch-mode-btn {
     display: none; font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 6px;
-    border: 1px solid #BFDBFE; background: var(--primary-soft); color: var(--primary); cursor: pointer; white-space: nowrap;
+    border: 1px solid rgba(251, 191, 36, 0.45); background: var(--gold-dim); color: var(--gold-bright); cursor: pointer; white-space: nowrap;
   }
   .touch-mode-btn.drag-on {
-    background: var(--primary); color: #fff; border-color: var(--primary);
+    background: var(--gold-bright); color: #090A0F; border-color: var(--gold-bright);
   }
 
   .video-bar {
-    display: none; align-items: center; gap: 10px; padding: 8px 14px; background: #0F172A; color: #fff; font-size: 12px;
+    display: none; align-items: center; gap: 10px; padding: 8px 14px; background: #090A0F; color: #fff; font-size: 12px; border-top: 1px solid var(--border);
   }
-  .video-bar input[type="range"] { flex: 1; accent-color: #38BDF8; }
+  .video-bar input[type="range"] { flex: 1; accent-color: var(--gold-bright); }
 
   .progress-wrap {
-    display: none; padding: 8px 14px; background: var(--primary-soft); border-top: 1px solid #BFDBFE;
+    display: none; padding: 8px 14px; background: var(--gold-dim); border-top: 1px solid rgba(245, 158, 11, 0.35);
   }
-  .progress-track { width: 100%; height: 7px; background: #DBEAFE; border-radius: 99px; overflow: hidden; margin-top: 5px; }
-  .progress-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.15s; }
+  .progress-track { width: 100%; height: 7px; background: #262A38; border-radius: 99px; overflow: hidden; margin-top: 5px; }
+  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #FBBF24, #D97706); transition: width 0.15s; }
 
   .editor-footer {
-    padding: 11px 14px; border-top: 1px solid var(--border); background: var(--surface);
+    padding: 11px 14px; border-top: 1px solid var(--border); background: var(--surface-sub);
     display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
   }
   .status-info { font-size: 11.5px; color: var(--text-sec); flex: 1; min-width: 170px; }
@@ -239,66 +282,76 @@
   .ctrl-scroll { padding: 12px; overflow-y: auto; max-height: 690px; display: flex; flex-direction: column; gap: 11px; }
   .ctrl-group { border-bottom: 1px solid var(--border); padding-bottom: 11px; }
   .ctrl-group:last-child { border-bottom: none; padding-bottom: 0; }
-  .grp-label { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .grp-label { font-size: 12px; font-weight: 700; color: var(--gold-bright); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
 
-  .seg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #F1F5F9; padding: 3px; border-radius: 8px; margin-bottom: 8px; }
+  .seg-tabs { display: grid; grid-template-columns: repeat(3, 1fr); background: #0D0F16; padding: 3px; border-radius: 8px; margin-bottom: 8px; border: 1px solid var(--border); }
   .seg-tab { text-align: center; padding: 6px 3px; font-size: 11.5px; font-weight: 600; color: var(--text-sec); border-radius: 6px; cursor: pointer; }
-  .seg-tab.active { background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+  .seg-tab.active { background: linear-gradient(135deg, #FBBF24, #D97706); color: #090A0F; font-weight: 800; }
 
-  .seg-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); background: #F1F5F9; padding: 3px; border-radius: 8px; margin-bottom: 10px; gap: 2px; }
+  .seg-tabs-4 { display: grid; grid-template-columns: repeat(4, 1fr); background: #0D0F16; padding: 3px; border-radius: 8px; margin-bottom: 10px; gap: 2px; border: 1px solid var(--border); }
   .seg-tabs-4 .seg-tab { font-size: 11px; padding: 6px 2px; }
 
   .f-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; font-size: 12px; }
   .f-row:last-child { margin-bottom: 0; }
   .f-row label { color: var(--text-sec); width: 58px; flex-shrink: 0; font-weight: 500; }
   input[type="text"], input[type="number"], select {
-    flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    flex: 1; background: #0D0F16; border: 1px solid var(--border); color: var(--text);
     padding: 6px 8px; border-radius: 7px; font-size: 12px; outline: none; min-width: 0;
   }
-  input[type="color"] { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px; padding: 2px; background: #fff; cursor: pointer; }
-  input[type="range"] { flex: 1; accent-color: var(--primary); cursor: pointer; min-width: 40px; }
+  input[type="text"]:focus, input[type="number"]:focus, select:focus { border-color: var(--gold-bright); }
+  input[type="color"] { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 6px; padding: 2px; background: #0D0F16; cursor: pointer; }
+  input[type="range"] { flex: 1; accent-color: var(--gold-bright); cursor: pointer; min-width: 40px; }
   .val-chip {
-    min-width: 38px; text-align: center; font-size: 11px; font-weight: 700; color: var(--primary);
-    background: var(--primary-soft); padding: 2px 5px; border-radius: 4px;
+    min-width: 38px; text-align: center; font-size: 11px; font-weight: 700; color: var(--gold-bright);
+    background: var(--gold-dim); border: 1px solid rgba(251, 191, 36, 0.28); padding: 2px 5px; border-radius: 4px;
   }
 
   .grid-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex: 1; }
   .g-btn {
-    background: var(--surface-sub); border: 1px solid var(--border); color: var(--text-sec);
+    background: #0D0F16; border: 1px solid var(--border); color: var(--text-sec);
     text-align: center; padding: 5px 0; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer;
   }
-  .g-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .g-btn.active { background: linear-gradient(135deg, #FBBF24, #D97706); color: #090A0F; border-color: var(--gold-bright); font-weight: 800; }
 
   .logo-manage-bar {
-    display: none; align-items: center; justify-content: space-between; background: var(--surface-sub);
+    display: none; align-items: center; justify-content: space-between; background: #0D0F16;
     border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; margin-bottom: 8px;
   }
   .logo-mini-info { display: flex; align-items: center; gap: 7px; min-width: 0; }
-  .logo-mini-img { width: 26px; height: 26px; object-fit: contain; border-radius: 4px; background: #E2E8F0; }
-  .logo-mini-name { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; }
-  .btn-del-logo { background: #FEE2E2; color: var(--red); border: none; padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .logo-mini-img { width: 26px; height: 26px; object-fit: contain; border-radius: 4px; background: #1A1E2B; }
+  .logo-mini-name { font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 115px; color: var(--text); }
+  .btn-del-logo { background: rgba(248, 113, 113, 0.16); color: var(--red); border: 1px solid rgba(248, 113, 113, 0.35); padding: 4px 8px; border-radius: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
 
   .chip-group { display: flex; gap: 4px; flex: 1; }
   .r-chip {
     flex: 1; text-align: center; padding: 5px 3px; border-radius: 6px; border: 1px solid var(--border);
-    font-size: 11px; font-weight: 600; color: var(--text-sec); cursor: pointer; background: var(--surface);
+    font-size: 11px; font-weight: 600; color: var(--text-sec); cursor: pointer; background: #0D0F16;
   }
-  .r-chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+  .r-chip.active { background: var(--gold-dim); color: var(--gold-bright); border-color: var(--gold-bright); font-weight: 700; }
 
   @media (max-width: 1120px) {
     #editorView {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      max-width: 100%;
       padding: 10px 10px 96px;
       gap: 12px;
-      overflow: visible;
+      overflow: hidden;
     }
-    .panel { overflow: visible; }
+    .panel { min-width: 0; max-width: 100%; overflow: hidden; }
     .thumb-list { max-height: 210px; -webkit-overflow-scrolling: touch; }
     .canvas-area {
-      min-height: 260px;
+      min-height: 240px;
+      width: 100%;
+      max-width: 100%;
+      padding: 10px;
       touch-action: pan-y;
     }
     canvas#mainCanvas {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      max-height: none !important;
       touch-action: pan-y;
     }
     .touch-mode-btn { display: inline-block; }
@@ -314,21 +367,22 @@
 
   /* ==================== 弹窗样式 ==================== */
   .modal-bg {
-    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
+    display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(5px);
     z-index: 100; align-items: center; justify-content: center; padding: 14px;
   }
   .modal-card {
-    background: var(--surface); border-radius: 16px; padding: 20px; max-width: 470px; width: 100%;
-    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25); text-align: center; max-height: 92vh; overflow-y: auto;
+    background: var(--surface); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; padding: 20px; max-width: 470px; width: 100%;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75); text-align: center; max-height: 92vh; overflow-y: auto; color: var(--text);
   }
-  .modal-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+  .modal-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; color: var(--gold-bright); }
   .modal-card p { font-size: 12.5px; color: var(--text-sec); margin-bottom: 12px; line-height: 1.5; }
   .save-preview-img { max-width: 100%; max-height: 55vh; border-radius: 8px; border: 1px solid var(--border); margin: 8px auto 12px; display: block; }
 
   footer {
-    background: var(--surface); border-top: 1px solid var(--border); padding: 18px 20px; text-align: center;
+    background: #0D0F16; border-top: 1px solid var(--border); padding: 18px 20px; text-align: center;
     font-size: 12px; color: var(--text-muted); margin-top: auto;
   }
+  footer .gold-link { color: var(--gold-bright); font-weight: 700; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -338,15 +392,16 @@
     <button class="back-home-btn" id="backHomeBtn" onclick="goHome()">← 首页</button>
     <div class="brand-trigger" onclick="goHome()" title="返回首页">
       <div class="logo-box">W</div>
-      <div class="brand-title">LinShen <span class="brand-sub-hide">Watermark Studio</span></div>
+      <div class="brand-title">LinShen <span class="brand-sub-hide gold-accent">Watermark Studio</span></div>
     </div>
     <div class="privacy-pill">🛡️ 本地离线处理 · 零网络上传</div>
   </div>
   <div class="nav-right">
-    <button class="nav-btn" id="enterWorkBtn" style="display:none;color:var(--primary);border-color:#BFDBFE;" onclick="goEditor()">工作台 →</button>
+    <button class="nav-btn" id="enterWorkBtn" style="display:none;color:var(--gold-bright);border-color:rgba(251,191,36,0.45);" onclick="goEditor()">工作台 →</button>
     <button class="nav-btn desktop-only-nav" onclick="openCoverModal()">🎨 纯色封面</button>
     <button class="nav-btn desktop-only-nav" onclick="openBlindModal()">🔍 盲水印核验</button>
-    <span class="free-pill-btn">开源免费使用</span>
+    <button class="wechat-chip" onclick="copyWechatId()" title="点击复制微信号">💬 微信：linshen_ai</button>
+    <span class="free-pill-btn">开源免费</span>
   </div>
 </header>
 
@@ -359,13 +414,13 @@
 <div id="homeView">
   <section class="hero-banner">
     <div class="hero-inner">
-      <div class="hero-tag">✨ 开源免费 · 图文 + MP4视频共用水印模板 · 纯本地隐私引擎</div>
+      <div class="hero-tag">✨ 暗金工作台 · 图文 + MP4视频共用水印模板 · 纯本地隐私引擎</div>
       <h1 class="hero-h1">一键批量为图片与视频添加专业防盗水印</h1>
       <div class="typing-wrap">
         <span id="typingText"></span><span class="cursor-blink"></span>
       </div>
       <p class="hero-desc">
-        免费开源的纯前端水印工具，支持文字高对比描边、斜向平铺防盗网、透明 PNG Logo、手机 EXIF 方向自动校正、iPhone HEIC 兼容及 MP4 视频同步烧录水印。
+        支持文字高对比描边、斜向平铺防盗网、透明 PNG Logo、手机 EXIF 方向自动校正、iPhone HEIC 兼容及 MP4 视频同步烧录水印。联系微信：<strong style="color:var(--gold-bright);">linshen_ai</strong>
       </p>
 
       <div class="hero-cta-group">
@@ -382,16 +437,16 @@
 
       <div class="steps-guide">
         <div class="step-pill"><span class="step-num">1</span> 批量添加图片或 MP4 视频</div>
-        <div style="color:#64748B;">➔</div>
+        <div style="color:var(--gold);">➔</div>
         <div class="step-pill"><span class="step-num">2</span> 设置描边 / Logo / 平铺密度</div>
-        <div style="color:#64748B;">➔</div>
+        <div style="color:var(--gold);">➔</div>
         <div class="step-pill"><span class="step-num">3</span> 一键本地导出 / 存相册</div>
       </div>
 
       <div class="fan-showcase">
         <div class="fan-card fan-c1" onclick="loadSampleIntoEditor(0)">
           <div class="fan-top-bar">
-            <span class="fan-badge" style="background:#EC4899;">小红书 3:4</span>
+            <span class="fan-badge">小红书 3:4</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
           <div class="fan-img-wrap"><img id="sampleImg0" alt="小红书图文水印样张"></div>
@@ -400,7 +455,7 @@
 
         <div class="fan-card fan-c2" onclick="loadSampleIntoEditor(1)">
           <div class="fan-top-bar">
-            <span class="fan-badge" style="background:#2563EB;">VIDEO · MP4</span>
+            <span class="fan-badge">VIDEO · MP4</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
           <div class="fan-img-wrap"><img id="sampleImg1" alt="MP4视频水印样张"></div>
@@ -409,7 +464,7 @@
 
         <div class="fan-card fan-c3" onclick="loadSampleIntoEditor(2)">
           <div class="fan-top-bar">
-            <span class="fan-badge" style="background:#059669;">斜向平铺防盗</span>
+            <span class="fan-badge">斜向平铺防盗</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
           <div class="fan-img-wrap"><img id="sampleImg2" alt="斜向平铺防盗水印样张"></div>
@@ -418,16 +473,16 @@
 
         <div class="fan-card fan-c4" onclick="loadSampleIntoEditor(3)">
           <div class="fan-top-bar">
-            <span class="fan-badge" style="background:#D97706;">智能避主体</span>
+            <span class="fan-badge">AI避主体</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
           <div class="fan-img-wrap"><img id="sampleImg3" alt="智能避主体样张"></div>
-          <div class="fan-foot"><span>自动识别轮廓</span><span>免费</span></div>
+          <div class="fan-foot"><span>低纹理自动选点</span><span>免费</span></div>
         </div>
 
         <div class="fan-card fan-c5" onclick="loadSampleIntoEditor(4)">
           <div class="fan-top-bar">
-            <span class="fan-badge" style="background:#6366F1;">盲水印溯源</span>
+            <span class="fan-badge">盲水印溯源</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
           <div class="fan-img-wrap"><img id="sampleImg4" alt="隐形盲水印版权样张"></div>
@@ -440,36 +495,44 @@
   <section class="features-section">
     <div class="sec-heading">
       <h2>全能本地水印引擎 · 隐私安全与使用说明</h2>
-      <p>免费开源提供 · 所有图像与视频编码均在您的设备浏览器内存中直接完成</p>
+      <p>所有图像与视频编码均在您的设备浏览器内存中直接完成</p>
     </div>
 
     <div class="feat-grid">
       <div class="feat-box">
-        <div class="feat-icon" style="background:#EFF6FF;color:#2563EB;">🔒</div>
+        <div class="feat-icon" style="background:rgba(245,158,11,0.14);color:var(--gold-bright);">🔒</div>
         <h3>100% 本地浏览器运算，零服务器上传</h3>
         <p>导入、预览与导出全程在浏览器本地执行，不向外部服务器上传原图或视频，适合电商新品图与原创素材处理。</p>
       </div>
       <div class="feat-box">
-        <div class="feat-icon" style="background:#FEF3C7;color:#D97706;">🎬</div>
+        <div class="feat-icon" style="background:rgba(245,158,11,0.14);color:var(--gold-bright);">🎬</div>
         <h3>图文同模板 + MP4 真实烧录与原声保留</h3>
         <p>水印烧录进视频画面帧而非网页浮层，支持自定义水印时间段，保留原有音轨并可实时播放预览。</p>
       </div>
       <div class="feat-box">
-        <div class="feat-icon" style="background:#ECFDF5;color:#059669;">📱</div>
+        <div class="feat-icon" style="background:rgba(16,185,129,0.14);color:#34D399;">📱</div>
         <h3>自动校正手机 EXIF 方向 & HEIC 兼容</h3>
         <p>自动识别手机照片 EXIF 方向防止倒置，支持 iPhone HEIC 转换，单文件解码异常时自动跳过不影响其余素材。</p>
       </div>
     </div>
 
+    <div class="contact-banner">
+      <div>
+        <div class="contact-banner-title">💬 联系方式 & 定制合作 · 微信号：linshen_ai</div>
+        <div class="contact-banner-sub">支持企业官网、批量工具网页、小程序/DApp 前端或专属水印模板定制，点击右侧按钮一键复制微信号。</div>
+      </div>
+      <button class="wechat-copy-btn" onclick="copyWechatId()">复制微信号 linshen_ai</button>
+    </div>
+
     <div class="safety-notice">
       <strong>⚠️ 浏览器内存与视频编码兼容性提示：</strong><br>
-      1. 本工具为免费开源纯前端应用，受浏览器内存限制，<strong>单张图片建议 50MB 以内，单个视频建议 500MB 以内</strong>；超长高码率视频建议分段处理。<br>
+      1. 受浏览器内存限制，<strong>单张图片建议 50MB 以内，单个视频建议 500MB 以内</strong>；超长高码率视频建议分段处理。<br>
       2. <strong>视频编码提示</strong>：部分手机拍摄的 H.265 (HEVC) 视频在部分浏览器中可能无法解码画面，建议用剪映导出为标准 H.264 MP4，或尝试切换浏览器打开。
     </div>
 
     <div class="drop-bar-home" id="homeDropZone" onclick="document.getElementById('mediaInput').click()">
       <div style="font-size:28px;margin-bottom:8px;">📂</div>
-      <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:4px;">点击选择文件，或直接将图片 / 文件夹 / MP4 视频拖入此处</div>
+      <div style="font-size:16px;font-weight:700;color:var(--gold-bright);margin-bottom:4px;">点击选择文件，或直接将图片 / 文件夹 / MP4 视频拖入此处</div>
       <div style="font-size:13px;color:var(--text-sec);">支持 JPG、PNG、WebP、iPhone HEIC 及标准 H.264 MP4 格式</div>
     </div>
   </section>
@@ -480,9 +543,9 @@
   <div class="panel">
     <div class="panel-head">
       <span class="panel-title" id="queueCount">素材队列 (0)</span>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <span style="font-size:11.5px;color:var(--primary);cursor:pointer;font-weight:600;" onclick="resetAllParams()">重置参数</span>
-        <span style="font-size:11.5px;color:var(--red);cursor:pointer;font-weight:600;" onclick="clearAll()">清空</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+        <span style="font-size:11.5px;color:var(--gold-bright);cursor:pointer;font-weight:600;white-space:nowrap;" onclick="resetAllParams()">重置参数</span>
+        <span style="font-size:11.5px;color:var(--red);cursor:pointer;font-weight:600;white-space:nowrap;" onclick="clearAll()">清空</span>
       </div>
     </div>
     <div class="add-bar">
@@ -495,9 +558,9 @@
   <div class="panel">
     <div class="panel-head">
       <span class="panel-title" id="canvasHeader">实时效果预览</span>
-      <div style="display:flex;align-items:center;gap:6px;">
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <button class="touch-mode-btn" id="touchDragToggleBtn" onclick="toggleMobileCanvasDrag()">✋ 点此拖动水印</button>
-        <span style="font-size:11.5px;color:var(--primary);font-weight:700;white-space:nowrap;" id="dimBadge">-</span>
+        <span style="font-size:11.5px;color:var(--gold-bright);font-weight:700;white-space:nowrap;" id="dimBadge">-</span>
       </div>
     </div>
     <div class="canvas-area" id="canvasStage">
@@ -505,13 +568,13 @@
     </div>
 
     <div class="video-bar" id="videoControlBar">
-      <button id="vidPlayBtn" style="background:#2563EB;color:#fff;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-weight:700;" onclick="toggleVideoPlay()">▶ 播放预览</button>
+      <button id="vidPlayBtn" style="background:linear-gradient(135deg,#FBBF24,#D97706);color:#090A0F;border:none;padding:4px 10px;border-radius:5px;cursor:pointer;font-weight:800;" onclick="toggleVideoPlay()">▶ 播放预览</button>
       <input type="range" id="vidSeekBar" min="0" max="100" value="0" step="0.1" oninput="seekVideo(this.value)">
       <span id="vidTimeLabel" style="font-family:monospace;font-size:11px;">00:00 / 00:00</span>
     </div>
 
     <div class="progress-wrap" id="exportProgressWrap">
-      <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--primary);">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:var(--gold-bright);">
         <span id="progressText">正在本地编码处理...</span>
         <span id="progressPct">0%</span>
       </div>
@@ -519,7 +582,7 @@
     </div>
 
     <div class="editor-footer">
-      <div class="status-info" id="statusBar">就绪 · 开源免费使用，导出水印与预览位置 1:1 严格对齐</div>
+      <div class="status-info" id="statusBar">微信：linshen_ai · 导出水印与预览位置 1:1 严格对齐</div>
       <div style="display:flex;gap:7px;flex-wrap:wrap;">
         <button class="btn-secondary" style="font-size:12px;" onclick="saveCurrentToAlbumOrFolder()">📱 保存当前(相册/选路径)</button>
         <button class="btn-primary" id="exportBtn" onclick="exportBatch()">🚀 批量导出全部</button>
@@ -530,7 +593,7 @@
   <div class="panel">
     <div class="panel-head">
       <span class="panel-title">水印参数与模板管理</span>
-      <div style="display:flex;gap:5px;">
+      <div style="display:flex;gap:5px;flex-shrink:0;">
         <button class="nav-btn" style="padding:3px 7px;font-size:11px;" onclick="saveTemplate()">存模板</button>
         <button class="nav-btn" style="padding:3px 7px;font-size:11px;" onclick="exportTemplatesJson()" title="导出模板备份">导出</button>
         <button class="nav-btn" style="padding:3px 7px;font-size:11px;" onclick="document.getElementById('tplImportInput').click()" title="导入JSON模板">导入</button>
@@ -570,7 +633,7 @@
           </div>
         </div>
 
-        <div id="tileControls" style="display:none;background:var(--surface-sub);padding:8px;border-radius:8px;border:1px solid var(--border);">
+        <div id="tileControls" style="display:none;background:#0D0F16;padding:8px;border-radius:8px;border:1px solid var(--border);">
           <div class="f-row">
             <label>斜向角度</label>
             <input type="range" id="tileAngle" min="-75" max="75" value="-30" oninput="syncVal(this,'vTileAng')">
@@ -593,9 +656,9 @@
         <div class="grp-label"><span>文字水印与高对比描边</span></div>
         <div class="f-row">
           <label>水印文案</label>
-          <input type="text" id="wmText" value="@LINSHEN AI LAB" placeholder="输入水印文字">
+          <input type="text" id="wmText" value="微信 linshen_ai" placeholder="输入水印文字">
           <input type="color" id="txtColor" value="#FFFFFF" title="文字颜色">
-          <input type="color" id="stkColor" value="#0F172A" title="描边颜色">
+          <input type="color" id="stkColor" value="#090A0F" title="描边颜色">
         </div>
         <div class="f-row">
           <label>字体选择</label>
@@ -634,15 +697,14 @@
         <div class="f-row" id="dateFmtRow" style="display:none;">
           <label>时间格式</label>
           <select id="dateFormat" onchange="renderPreview()">
-            <option value="YYYY-MM-DD HH:mm">2026-12-01 22:30 (日期+时间)</option>
-            <option value="YYYY-MM-DD">2026-12-01 (标准日期)</option>
-            <option value="YYYY/MM/DD HH:mm">2026/12/01 22:30 (斜杠格式)</option>
-            <option value="CN">2026年12月01日 (中文日期)</option>
+            <option value="YYYY-MM-DD HH:mm">2026-12-02 22:30 (日期+时间)</option>
+            <option value="YYYY-MM-DD">2026-12-02 (标准日期)</option>
+            <option value="YYYY/MM/DD HH:mm">2026/12/02 22:30 (斜杠格式)</option>
+            <option value="CN">2026年12月02日 (中文日期)</option>
           </select>
         </div>
       </div>
 
-      <!-- 透明 PNG Logo 图标区（上方新增：定点 / 多点 / 斜向平铺 / AI避主体） -->
       <div class="ctrl-group">
         <div class="grp-label" style="margin-bottom:6px;"><span>排布方式快捷切换</span></div>
         <div class="seg-tabs-4" id="quickModeTabs">
@@ -654,7 +716,7 @@
 
         <div class="grp-label">
           <span>透明 PNG Logo 图标</span>
-          <button class="nav-btn" style="padding:3px 9px;font-size:11px;color:var(--primary);" onclick="document.getElementById('logoInput').click()">+ 上传 / 更换 Logo</button>
+          <button class="nav-btn" style="padding:3px 9px;font-size:11px;color:var(--gold-bright);" onclick="document.getElementById('logoInput').click()">+ 上传 / 更换 Logo</button>
         </div>
 
         <div class="logo-manage-bar" id="logoManageBar">
@@ -681,10 +743,10 @@
           <span class="val-chip" id="vRot">0°</span>
         </div>
         <div class="f-row">
-          <label style="width:96px;color:var(--primary);font-weight:700;">
+          <label style="width:96px;color:var(--gold-bright);font-weight:700;">
             <input type="checkbox" id="blindCheck" onchange="renderPreview()"> 隐形盲水印
           </label>
-          <input type="text" id="blindCode" value="ID:8848" placeholder="溯源ID">
+          <input type="text" id="blindCode" value="linshen_ai" placeholder="溯源ID">
           <button class="nav-btn" style="padding:4px 8px;font-size:11px;" onclick="openBlindModal()">核验</button>
         </div>
       </div>
@@ -692,7 +754,7 @@
       <div class="ctrl-group">
         <div class="grp-label"><span>画幅比例、视频参数与导出质量</span></div>
         <div class="f-row">
-          <label>小红书比例</label>
+          <label>画幅比例</label>
           <div class="chip-group" id="ratioChips">
             <div class="r-chip active" data-r="orig">原比例</div>
             <div class="r-chip" data-r="0.75">3:4</div>
@@ -701,7 +763,7 @@
           </div>
         </div>
 
-        <div id="videoParamGroup" style="display:none;background:#F8FAFC;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;">
+        <div id="videoParamGroup" style="display:none;background:#0D0F16;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;">
           <div class="f-row">
             <label style="width:74px;">水印时段(秒)</label>
             <input type="number" id="vidStartSec" value="0" min="0" step="0.5" placeholder="起始秒" onchange="renderPreview()">
@@ -729,7 +791,7 @@
         </div>
         <div class="f-row">
           <label>文件前缀</label>
-          <input type="text" id="prefixInput" placeholder="如：小红书_ (选填)">
+          <input type="text" id="prefixInput" placeholder="如：成品_ (选填)">
           <select id="fmtSelect" style="max-width:82px;">
             <option value="image/jpeg">JPG</option>
             <option value="image/png">PNG</option>
@@ -745,7 +807,7 @@
 <div class="modal-bg" id="albumSaveModal">
   <div class="modal-card">
     <h3>✅ 成品已生成 · 存入手机相册</h3>
-    <p style="color:var(--green);font-weight:700;">👇 手机用户请【长按下方图片】➔ 选择「保存到相册」即可直接存图！</p>
+    <p style="color:#34D399;font-weight:700;">👇 手机用户请【长按下方图片】➔ 选择「保存到相册」即可直接存图！</p>
     <img id="albumPreviewImg" class="save-preview-img" src="" alt="成品预览">
     <div style="display:flex;gap:10px;">
       <button class="btn-secondary" style="flex:1;" onclick="closeModal('albumSaveModal')">完成关闭</button>
@@ -761,12 +823,12 @@
     <p>生成高质感纯色底图并自动加入工作台，方便直接排版加字</p>
     <div class="f-row" style="justify-content:center;margin-bottom:16px;">
       <label>选择底色</label>
-      <input type="color" id="coverColor" value="#1E293B" style="width:54px;height:34px;">
+      <input type="color" id="coverColor" value="#12141C" style="width:54px;height:34px;">
       <label style="margin-left:8px;">封面尺寸</label>
       <select id="coverDim" style="max-width:165px;">
-        <option value="1242x1660">3:4 小红书竖屏</option>
-        <option value="1200x1200">1:1 电商主图</option>
-        <option value="1080x1920">9:16 手机全屏海报</option>
+        <option value="1242x1660">3:4 竖屏封面</option>
+        <option value="1200x1200">1:1 正方主图</option>
+        <option value="1080x1920">9:16 全屏海报</option>
       </select>
     </div>
     <div style="display:flex;gap:10px;">
@@ -791,10 +853,24 @@
 </div>
 
 <footer>
-  LinShen Watermark Studio · 开源免费本地图文视频水印工作站 · 所有素材均在本地内存运算，绝不上传服务器
+  LinShen Watermark Studio · 本地离线图文视频水印工作站 · 联系微信：<span class="gold-link" onclick="copyWechatId()">linshen_ai</span>
 </footer>
 
 <script>
+  const WECHAT_ID = 'linshen_ai';
+
+  function copyWechatId() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(WECHAT_ID).then(() => {
+        alert(`已复制微信号：${WECHAT_ID}`);
+      }).catch(() => {
+        prompt('请手动复制微信号：', WECHAT_ID);
+      });
+    } else {
+      prompt('请手动复制微信号：', WECHAT_ID);
+    }
+  }
+
   function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
   async function saveBlobWithPathOption(blob, filename) {
@@ -840,7 +916,7 @@
         document.getElementById('albumSaveModal').style.display = 'flex';
       } else {
         await saveBlobWithPathOption(blob, `${base}.${ext}`);
-        document.getElementById('statusBar').innerText = `✅ 已保存成品：${base}.${ext}`;
+        document.getElementById('statusBar').innerText = `✅ 已保存成品：${base}.${ext} · 微信 ${WECHAT_ID}`;
       }
     } else {
       exportBatch();
@@ -862,58 +938,54 @@
     }
 
     document.getElementById('sampleImg0').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#F6D365'); bg.addColorStop(1, '#FDA085');
+      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#1F2433'); bg.addColorStop(1, '#0F1117');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#FFFDF9'; g.beginPath(); g.ellipse(w*0.5, h*0.56, 140, 82, 0, 0, Math.PI*2); g.fill();
-      g.fillStyle = '#E11D48'; g.beginPath(); g.arc(w*0.44, h*0.52, 34, 0, Math.PI*2); g.fill();
-      g.fillStyle = '#FB923C'; g.beginPath(); g.arc(w*0.56, h*0.54, 30, 0, Math.PI*2); g.fill();
+      g.fillStyle = 'rgba(251,191,36,0.16)'; g.beginPath(); g.arc(w*0.5, h*0.48, 120, 0, Math.PI*2); g.fill();
     }, (g, w, h) => {
-      g.textAlign = 'center'; g.font = 'bold 24px sans-serif';
-      g.strokeStyle = '#0F172A'; g.lineWidth = 4; g.fillStyle = '#FFFFFF';
-      g.strokeText('@小红书博主', w*0.5, h*0.84); g.fillText('@小红书博主', w*0.5, h*0.84);
-      g.font = 'bold 19px sans-serif';
-      g.strokeText('2026-12-02 12:00', w*0.5, h*0.89); g.fillText('2026-12-02 12:00', w*0.5, h*0.89);
+      g.textAlign = 'center'; g.font = 'bold 22px sans-serif';
+      g.strokeStyle = '#090A0F'; g.lineWidth = 4; g.fillStyle = '#FBBF24';
+      g.strokeText('微信 linshen_ai', w*0.5, h*0.84); g.fillText('微信 linshen_ai', w*0.5, h*0.84);
     });
 
     document.getElementById('sampleImg1').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0F172A'); bg.addColorStop(1, '#1E3A8A');
+      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0F172A'); bg.addColorStop(1, '#1E293B');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(28, h - 42, w - 56, 5);
-      g.fillStyle = '#38BDF8'; g.fillRect(28, h - 42, (w - 56)*0.62, 5);
+      g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(28, h - 42, w - 56, 5);
+      g.fillStyle = '#F59E0B'; g.fillRect(28, h - 42, (w - 56)*0.62, 5);
     }, (g, w, h) => {
-      g.fillStyle = 'rgba(255,255,255,0.88)'; g.beginPath(); g.arc(w*0.5, h*0.44, 34, 0, Math.PI*2); g.fill();
-      g.fillStyle = '#1E3A8A'; g.beginPath(); g.moveTo(w*0.48, h*0.41); g.lineTo(w*0.55, h*0.44); g.lineTo(w*0.48, h*0.47); g.fill();
-      g.textAlign = 'center'; g.font = 'bold 22px sans-serif'; g.strokeStyle = '#000'; g.lineWidth = 4; g.fillStyle = '#FBBF24';
-      g.strokeText('LINSHEN STUDIO', w*0.5, h*0.78); g.fillText('LINSHEN STUDIO', w*0.5, h*0.78);
+      g.fillStyle = 'rgba(251,191,36,0.92)'; g.beginPath(); g.arc(w*0.5, h*0.44, 34, 0, Math.PI*2); g.fill();
+      g.fillStyle = '#090A0F'; g.beginPath(); g.moveTo(w*0.48, h*0.41); g.lineTo(w*0.55, h*0.44); g.lineTo(w*0.48, h*0.47); g.fill();
+      g.textAlign = 'center'; g.font = 'bold 21px sans-serif'; g.strokeStyle = '#000'; g.lineWidth = 4; g.fillStyle = '#FFFFFF';
+      g.strokeText('linshen_ai', w*0.5, h*0.78); g.fillText('linshen_ai', w*0.5, h*0.78);
     });
 
     document.getElementById('sampleImg2').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#E0F2FE'); bg.addColorStop(1, '#BAE6FD');
+      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#181B26'); bg.addColorStop(1, '#090A0F');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#FFFFFF'; g.fillRect(w*0.34, h*0.32, w*0.32, h*0.42);
+      g.strokeStyle = 'rgba(251,191,36,0.35)'; g.strokeRect(36, 46, w - 72, h - 92);
     }, (g, w, h) => {
       g.save(); g.translate(w/2, h/2); g.rotate(-0.5);
-      g.textAlign = 'center'; g.font = 'bold 17px sans-serif'; g.fillStyle = 'rgba(15,23,42,0.45)';
-      for (let y = -200; y <= 200; y += 90) for (let x = -200; x <= 200; x += 170) g.fillText('© 原创盗图必究', x, y);
+      g.textAlign = 'center'; g.font = 'bold 17px sans-serif'; g.fillStyle = 'rgba(251,191,36,0.48)';
+      for (let y = -200; y <= 200; y += 90) for (let x = -200; x <= 200; x += 170) g.fillText('linshen_ai', x, y);
       g.restore();
     });
 
     document.getElementById('sampleImg3').src = makeArt((g, w, h) => {
-      g.fillStyle = '#FEF3C7'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#1E293B'; g.lineWidth = 18; g.beginPath(); g.arc(w*0.5, h*0.54, 105, Math.PI, 0); g.stroke();
+      g.fillStyle = '#141722'; g.fillRect(0, 0, w, h);
+      g.strokeStyle = '#F59E0B'; g.lineWidth = 14; g.beginPath(); g.arc(w*0.5, h*0.54, 98, Math.PI, 0); g.stroke();
     }, (g, w, h) => {
-      g.textAlign = 'left'; g.font = 'bold 19px sans-serif'; g.strokeStyle = '#0F172A'; g.lineWidth = 3.5; g.fillStyle = '#FFFFFF';
+      g.textAlign = 'left'; g.font = 'bold 19px sans-serif'; g.strokeStyle = '#090A0F'; g.lineWidth = 3.5; g.fillStyle = '#FBBF24';
       g.strokeText('智能避主体', 24, 46); g.fillText('智能避主体', 24, 46);
     });
 
     document.getElementById('sampleImg4').src = makeArt((g, w, h) => {
-      g.fillStyle = '#EEF2FF'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#FFFFFF'; g.fillRect(36, 40, w - 72, h - 80);
+      g.fillStyle = '#10131C'; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#1C2030'; g.fillRect(36, 40, w - 72, h - 80);
     }, (g, w, h) => {
       g.save(); g.translate(w*0.5, h*0.55); g.rotate(-0.35);
-      g.strokeStyle = '#4F46E5'; g.lineWidth = 3; g.strokeRect(-115, -34, 230, 68);
-      g.textAlign = 'center'; g.font = 'bold 21px monospace'; g.fillStyle = '#4F46E5';
-      g.fillText('隐形溯源 ID:8848', 0, 8); g.restore();
+      g.strokeStyle = '#F59E0B'; g.lineWidth = 3; g.strokeRect(-115, -34, 230, 68);
+      g.textAlign = 'center'; g.font = 'bold 20px monospace'; g.fillStyle = '#FBBF24';
+      g.fillText('linshen_ai', 0, 8); g.restore();
     });
   }
 
@@ -921,7 +993,7 @@
     const url = SAMPLE_CLEAN_URLS[idx];
     if (!url) return;
     const img = await loadImage(url);
-    const names = ['小红书图文样张.jpg', '舞台视频样张.jpg', '斜铺防盗样张.jpg', '数码潮品样张.jpg', '商业合同原稿.jpg'];
+    const names = ['样张图_3x4.jpg', '舞台视频样张.jpg', '斜铺防盗样张.jpg', '数码潮品样张.jpg', '商业合同原稿.jpg'];
     items.push({ name: names[idx], type: 'img', file: null, imgObj: img, thumbUrl: url, lastModified: Date.now(), bypass: false });
     activeIdx = items.length - 1;
     if (idx === 2) {
@@ -933,10 +1005,10 @@
   }
 
   const TYPING_PHRASES = [
-    "白字黑边高对比描边 · 小红书与电商首图刚需",
+    "白字黑边高对比描边 · 图文与首图防盗刚需",
     "斜向平铺防盗网 · 自由调节旋转角度、间距与密度",
     "MP4 视频水印永久烧录画面 · 自动保留原有音轨",
-    "100% 本地浏览器内存运算 · 零网络上传保护商业原稿"
+    "联系微信 linshen_ai · 网页与批量工具定制支持"
   ];
   let phraseIdx = 0, charIdx = 0, isDeleting = false;
   function runTypingLoop() {
@@ -971,9 +1043,9 @@
   }
 
   const BUILTIN_TPLS = [
-    { name: '小红书角落签名 (白字黑边)', mode: 'single', count: 1, text: '@LINSHEN AI LAB', color: '#FFFFFF', stk: '#0F172A', sw: 3, op: 92, ang: -30, gx: 22, gy: 18 },
-    { name: '全屏斜铺防盗水印网', mode: 'tile', count: 1, text: '© 原创作品 盗图必究', color: '#FFFFFF', stk: '#0F172A', sw: 1, op: 42, ang: -30, gx: 20, gy: 16 },
-    { name: '三点对角防盗保护模板', mode: 'single', count: 3, text: '© 旗舰店实拍', color: '#FFFFFF', stk: '#0F172A', sw: 2, op: 80, ang: -30, gx: 22, gy: 18 }
+    { name: '角落签名 (微信 linshen_ai)', mode: 'single', count: 1, text: '微信 linshen_ai', color: '#FFFFFF', stk: '#090A0F', sw: 3, op: 92, ang: -30, gx: 22, gy: 18 },
+    { name: '全屏斜铺防盗水印网', mode: 'tile', count: 1, text: 'linshen_ai · 原创防盗', color: '#FFFFFF', stk: '#090A0F', sw: 1, op: 42, ang: -30, gx: 20, gy: 16 },
+    { name: '三点对角防盗保护模板', mode: 'single', count: 3, text: 'linshen_ai', color: '#FBBF24', stk: '#090A0F', sw: 2, op: 85, ang: -30, gx: 22, gy: 18 }
   ];
 
   function loadAllTemplates() {
@@ -1013,7 +1085,7 @@
   function saveTemplate() {
     let custom = [];
     try { custom = JSON.parse(localStorage.getItem('linshen_custom_tpls') || '[]'); } catch (e) {}
-    const name = prompt('请输入模板名称（例如：小红书角落签名）：');
+    const name = prompt('请输入模板名称（例如：角落签名）：');
     if (!name || !name.trim()) return;
     custom.push({
       name: name.trim(),
@@ -1061,6 +1133,7 @@
     document.getElementById('tplSelect').value = "0";
     applyTemplate();
     posX = 0.86; posY = 0.90;
+    document.querySelectorAll('#grid9 .g-btn').forEach(x => x.classList.toggle('active', x.dataset.x === '0.86' && x.dataset.y === '0.90'));
     ratioPreset = 'orig';
     document.querySelectorAll('#ratioChips .r-chip').forEach(x => x.classList.toggle('active', x.dataset.r === 'orig'));
     document.getElementById('dateCheck').checked = false;
@@ -1313,8 +1386,8 @@
   document.getElementById('folderInput').addEventListener('change', e => { handleIncomingFiles(e.target.files); e.target.value = ''; });
 
   const hdz = document.getElementById('homeDropZone');
-  ['dragenter', 'dragover'].forEach(ev => hdz.addEventListener(ev, e => { e.preventDefault(); hdz.style.background = '#EFF6FF'; }));
-  ['dragleave', 'drop'].forEach(ev => hdz.addEventListener(ev, e => { e.preventDefault(); hdz.style.background = '#FFFFFF'; }));
+  ['dragenter', 'dragover'].forEach(ev => hdz.addEventListener(ev, e => { e.preventDefault(); hdz.style.background = 'rgba(245,158,11,0.12)'; }));
+  ['dragleave', 'drop'].forEach(ev => hdz.addEventListener(ev, e => { e.preventDefault(); hdz.style.background = '#12141C'; }));
   document.body.addEventListener('dragover', e => e.preventDefault());
   document.body.addEventListener('drop', e => {
     e.preventDefault();
@@ -1361,8 +1434,8 @@
           <div class="thumb-tag">${dimTxt}</div>
         </div>
         <div class="thumb-actions">
-          <button class="thumb-mini-btn" style="color:${it.bypass ? '#DC2626' : '#475569'};" onclick="toggleBypass(event, ${idx})" title="单独移除或恢复此素材水印">${bypassLabel}</button>
-          <button class="thumb-mini-btn" style="color:#DC2626;" onclick="removeItem(event, ${idx})" title="移除素材">✕</button>
+          <button class="thumb-mini-btn" style="color:${it.bypass ? '#F87171' : '#CBD5E1'};" onclick="toggleBypass(event, ${idx})" title="单独移除或恢复此素材水印">${bypassLabel}</button>
+          <button class="thumb-mini-btn" style="color:#F87171;" onclick="removeItem(event, ${idx})" title="移除素材">✕</button>
         </div>
       `;
       card.onclick = () => {
@@ -1529,8 +1602,10 @@
     const cnt = parseInt(document.getElementById('wmCount').value);
     if (activeIdx < 0 || wmMode !== 'single' || cnt !== 1) return;
     const rect = canvas.getBoundingClientRect();
-    posX = Math.max(0.04, Math.min(0.96, (cx - rect.left) / rect.width));
-    posY = Math.max(0.04, Math.min(0.96, (cy - rect.top) / rect.height));
+    if (!rect.width || !rect.height) return;
+    posX = Math.max(0.08, Math.min(0.92, (cx - rect.left) / rect.width));
+    posY = Math.max(0.08, Math.min(0.92, (cy - rect.top) / rect.height));
+    document.querySelectorAll('#grid9 .g-btn').forEach(x => x.classList.remove('active'));
     renderPreview();
   }
   canvas.addEventListener('mousedown', e => { isDragging = true; updateCanvasDrag(e.clientX, e.clientY); });
@@ -1539,13 +1614,13 @@
 
   canvas.addEventListener('touchstart', e => {
     if (!mobileDragEnabled) return;
-    if (wmMode === 'single' && parseInt(document.getElementById('wmCount').value) === 1) {
+    if (wmMode === 'single' && parseInt(document.getElementById('wmCount').value) === 1 && e.touches.length) {
       isDragging = true;
       updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive: true });
   canvas.addEventListener('touchmove', e => {
-    if (mobileDragEnabled && isDragging) {
+    if (mobileDragEnabled && isDragging && e.touches.length) {
       e.preventDefault();
       updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
     }
@@ -1570,10 +1645,10 @@
       return s;
     }
     const list = [
-      { x: 0.85, y: 0.90, e: energy(sw - bw, sh - bh) },
-      { x: 0.15, y: 0.90, e: energy(0, sh - bh) },
-      { x: 0.85, y: 0.10, e: energy(sw - bw, 0) },
-      { x: 0.15, y: 0.10, e: energy(0, 0) }
+      { x: 0.84, y: 0.88, e: energy(sw - bw, sh - bh) },
+      { x: 0.16, y: 0.88, e: energy(0, sh - bh) },
+      { x: 0.84, y: 0.14, e: energy(sw - bw, 0) },
+      { x: 0.16, y: 0.14, e: energy(0, 0) }
     ];
     list.sort((a, b) => a.e - b.e);
     return list[0];
@@ -1581,19 +1656,19 @@
 
   function getMultiWatermarkCoords(count) {
     if (count <= 1) return [{ x: posX, y: posY }];
-    if (count === 2) return [{ x: 0.22, y: 0.18 }, { x: 0.78, y: 0.84 }];
-    if (count === 3) return [{ x: 0.20, y: 0.16 }, { x: 0.50, y: 0.50 }, { x: 0.80, y: 0.85 }];
-    if (count === 4) return [{ x: 0.20, y: 0.15 }, { x: 0.80, y: 0.15 }, { x: 0.20, y: 0.86 }, { x: 0.80, y: 0.86 }];
+    if (count === 2) return [{ x: 0.24, y: 0.20 }, { x: 0.76, y: 0.82 }];
+    if (count === 3) return [{ x: 0.22, y: 0.18 }, { x: 0.50, y: 0.50 }, { x: 0.78, y: 0.83 }];
+    if (count === 4) return [{ x: 0.22, y: 0.18 }, { x: 0.78, y: 0.18 }, { x: 0.22, y: 0.84 }, { x: 0.78, y: 0.84 }];
     const pts = [];
     const cols = count <= 6 ? 2 : 3;
     const rows = Math.ceil(count / cols);
     for (let i = 0; i < count; i++) {
       const r = Math.floor(i / cols);
       const col = i % cols;
-      const stagger = (r % 2 === 1) ? 0.08 : -0.04;
+      const stagger = (r % 2 === 1) ? 0.06 : -0.04;
       pts.push({
-        x: Math.min(0.88, Math.max(0.12, (col + 0.5) / cols + stagger)),
-        y: Math.min(0.90, Math.max(0.10, (r + 0.5) / rows))
+        x: Math.min(0.85, Math.max(0.15, (col + 0.5) / cols + stagger)),
+        y: Math.min(0.88, Math.max(0.12, (r + 0.5) / rows))
       });
     }
     return pts;
@@ -1618,6 +1693,15 @@
     const d = imgData.data;
     for (let i = 0; i < d.length; i += 4) d[i + 2] = (d[i + 2] & 0xFE) | (mData[i] > 128 ? 1 : 0);
     ctx2.putImageData(imgData, 0, 0);
+  }
+
+  function clampWatermarkCenter(cx, cy, halfW, halfH, sw, sh) {
+    const padX = Math.min(sw * 0.45, Math.max(12, halfW + 8));
+    const padY = Math.min(sh * 0.45, Math.max(12, halfH + 8));
+    return {
+      x: Math.max(padX, Math.min(sw - padX, cx)),
+      y: Math.max(padY, Math.min(sh - padY, cy))
+    };
   }
 
   function composeFrame(targetCanvas, item, isExport = false) {
@@ -1709,10 +1793,20 @@
         coords = getMultiWatermarkCoords(count);
       }
 
+      const lw = logoImg ? Math.max(24, baseSide * (parseInt(document.getElementById('logoSize').value) / 100)) : 0;
+      const lh = logoImg ? logoImg.height * (lw / logoImg.width) : 0;
+
       for (const pt of coords) {
-        const cx = sw * pt.x;
-        const cy = sh * pt.y;
+        const maxTw = Math.max(
+          mainTxt ? c.measureText(mainTxt).width : 0,
+          dateLine ? c.measureText(dateLine).width : 0,
+          lw
+        );
         const hasTwoLines = Boolean(mainTxt && dateLine);
+        const totalHalfH = (hasTwoLines ? fSize * 1.15 : (mainTxt || dateLine ? fSize * 0.65 : 0)) + (logoImg ? lh * 0.65 : 0);
+        const clamped = clampWatermarkCenter(sw * pt.x, sh * pt.y, maxTw * 0.5, totalHalfH, sw, sh);
+        const cx = clamped.x;
+        const cy = clamped.y;
 
         if (mainTxt) {
           const y1 = hasTwoLines ? cy - fSize * 0.62 : cy;
@@ -1728,8 +1822,6 @@
           c.font = `bold ${fSize}px ${fontFam}`;
         }
         if (logoImg) {
-          const lw = Math.max(24, baseSide * (parseInt(document.getElementById('logoSize').value) / 100));
-          const lh = logoImg.height * (lw / logoImg.width);
           const rot = parseInt(document.getElementById('logoRot').value) * Math.PI / 180;
           const textTopOffset = hasTwoLines ? fSize * 1.45 : (mainTxt || dateLine ? fSize * 0.95 : 0);
           const ly = cy - lh / 2 - textTopOffset;
