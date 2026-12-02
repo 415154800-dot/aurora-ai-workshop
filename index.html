@@ -849,7 +849,6 @@
 </footer>
 
 <script>
-  // ==================== 套餐选择与微信复制 ====================
   let selectedPlanName = "终身永久买断版";
   let selectedPlanPrice = "39.9";
 
@@ -874,7 +873,6 @@
     window.location.href = "weixin://";
   }
 
-  // ==================== 手机相册保存 & 桌面自选路径 ====================
   async function saveBlobWithPathOption(blob, filename) {
     if (window.showSaveFilePicker && !/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
       try {
@@ -925,7 +923,6 @@
     }
   }
 
-  // ==================== 首页动态样张 ====================
   const SAMPLE_CLEAN_URLS = [];
   function buildShowcaseSamples() {
     const W = 450, H = 600;
@@ -1011,7 +1008,6 @@
     renderPreview();
   }
 
-  // ==================== 打字机与视图切换 ====================
   const TYPING_PHRASES = [
     "白字黑边高对比描边 · 小红书与电商首图刚需",
     "斜向平铺防盗网 · 自由调节旋转角度、间距与密度",
@@ -1050,7 +1046,6 @@
     document.getElementById('enterWorkBtn').style.display = 'none';
   }
 
-  // ==================== 卡密验证 ====================
   const CARD_SALT = "LINSHEN_VIP_2026_SECRET_#9527";
   function fnv1aHash(str) {
     let h = 0x811c9dc5;
@@ -1113,7 +1108,6 @@
     closeModal('vipModal');
   }
 
-  // ==================== 模板管理 ====================
   const BUILTIN_TPLS = [
     { name: '小红书角落签名 (白字黑边)', mode: 'single', count: 1, text: '@LINSHEN AI LAB', color: '#FFFFFF', stk: '#0F172A', sw: 3, op: 92, ang: -30, gx: 22, gy: 18 },
     { name: '全屏斜铺防盗水印网', mode: 'tile', count: 1, text: '© 原创作品 盗图必究', color: '#FFFFFF', stk: '#0F172A', sw: 1, op: 42, ang: -30, gx: 20, gy: 16 },
@@ -1212,7 +1206,6 @@
     renderPreview();
   }
 
-  // ==================== 纯色封面、Logo与盲水印 ====================
   function openCoverModal() { document.getElementById('coverModal').style.display = 'flex'; }
   async function createCover() {
     const color = document.getElementById('coverColor').value;
@@ -1262,7 +1255,6 @@
     ctx.putImageData(idata, 0, 0);
   }
 
-  // ==================== 素材导入（已修复：iOS微信免Seek解锁 + 电脑端H.265 0x0画面拦截） ====================
   let items = [];
   let activeIdx = -1;
   let logoImg = null;
@@ -1284,14 +1276,16 @@
     let vidCnt = items.filter(x => x.type === 'vid').length;
     let skipMsgs = [];
 
-    showProgress('正在解析与解码本地素材...', 25);
+    showProgress('正在读取本地素材...', 30);
 
     for (let i = 0; i < files.length; i++) {
       const f = files[i];
-      const lower = f.name.toLowerCase();
-      const isHeic = lower.endsWith('.heic') || lower.endsWith('.heif') || f.type === 'image/heic' || f.type === 'image/heif';
-      const isVid = f.type.startsWith('video/') || lower.endsWith('.mp4') || lower.endsWith('.mov') || lower.endsWith('.mkv');
-      const isImg = f.type.startsWith('image/') || isHeic;
+      const lower = (f.name || '').toLowerCase();
+      const mime = (f.type || '').toLowerCase();
+
+      const isHeic = lower.endsWith('.heic') || lower.endsWith('.heif') || mime.includes('heic') || mime.includes('heif');
+      const isVid = mime.startsWith('video/') || /\.(mp4|mov|m4v|webm|mkv|3gp)$/.test(lower);
+      const isImg = !isVid && (mime.startsWith('image/') || isHeic || /\.(jpg|jpeg|png|webp|gif|bmp)$/.test(lower));
 
       if (!isVid && !isImg) continue;
 
@@ -1300,7 +1294,7 @@
         if (isVid && vidCnt >= 1) { skipMsgs.push(`${f.name}：免费版单次限 1 条视频`); continue; }
       }
 
-  if (isVid) {
+      if (isVid) {
         if (f.size > MAX_VID_BYTES) {
           skipMsgs.push(`${f.name}：文件超过 500MB，为防浏览器内存崩溃已跳过`);
           continue;
@@ -1310,14 +1304,14 @@
           const url = URL.createObjectURL(f);
           const vid = document.createElement('video');
           vid.muted = true;
+          vid.defaultMuted = true;
           vid.playsInline = true;
-          vid.setAttribute('playsinline', '');
-          vid.setAttribute('webkit-playsinline', '');
+          vid.setAttribute('playsinline', 'true');
+          vid.setAttribute('webkit-playsinline', 'true');
           vid.preload = 'auto';
 
-          // iOS Safari 必须将 video 挂载进页面 DOM 才会真正解码本地 blob 视频
           tempHolder = document.createElement('div');
-          tempHolder.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+          tempHolder.style.cssText = 'position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.01;pointer-events:none;';
           tempHolder.appendChild(vid);
           document.body.appendChild(tempHolder);
 
@@ -1325,12 +1319,24 @@
           vid.load();
 
           await new Promise((res, rej) => {
-            const timer = setTimeout(() => rej(new Error('TIMEOUT')), 15000);
-            vid.onloadeddata = () => { clearTimeout(timer); res(); };
-            vid.onloadedmetadata = () => {
-              if (vid.videoWidth > 0) { clearTimeout(timer); res(); }
+            let done = false;
+            const finish = (ok, err) => {
+              if (done) return;
+              done = true;
+              clearTimeout(timer);
+              ok ? res() : rej(err);
             };
-            vid.onerror = () => { clearTimeout(timer); rej(new Error('UNSUPPORTED_CODEC')); };
+            const timer = setTimeout(() => {
+              if (vid.videoWidth > 0 && vid.videoHeight > 0) finish(true);
+              else finish(false, new Error('TIMEOUT'));
+            }, 15000);
+
+            vid.onloadedmetadata = () => {
+              if (vid.videoWidth > 0 && vid.videoHeight > 0) finish(true);
+            };
+            vid.onloadeddata = () => finish(true);
+            vid.oncanplay = () => finish(true);
+            vid.onerror = () => finish(false, new Error('UNSUPPORTED_CODEC'));
           });
 
           if (!vid.videoWidth || !vid.videoHeight) {
@@ -1338,16 +1344,15 @@
           }
 
           vidCnt++;
-          items.push({ name: f.name, type: 'vid', file: f, videoEl: vid, holderEl: tempHolder, thumbUrl: null, lastModified: f.lastModified, bypass: false });
+          items.push({ name: f.name || `录像_${Date.now()}.mp4`, type: 'vid', file: f, videoEl: vid, holderEl: tempHolder, thumbUrl: null, lastModified: f.lastModified || Date.now(), bypass: false });
         } catch (err) {
           if (tempHolder) tempHolder.remove();
           if (err.message === 'H265_NO_VIDEO_TRACK') {
-            skipMsgs.push(`${f.name}：该视频为 H.265(HEVC) 编码，浏览器无法解码画面（仅有声音）。请先用剪映导出为标准 H.264 MP4`);
+            skipMsgs.push(`${f.name}：该视频为 HEVC(H.265) 编码，浏览器无法解码画面（仅有声音）。请在 iPhone「设置-相机-格式」改为「兼容性最佳」或用剪映导出为 H.264 MP4`);
           } else {
-            skipMsgs.push(`${f.name}：iOS 浏览器无法直接解析该视频编码（请先用手机剪映导出为标准 MP4 后再试）`);
+            skipMsgs.push(`${f.name}：浏览器无法解码该视频格式（请将 iPhone「设置-相机-格式」改为「兼容性最佳」后再录像，或用剪映导出标准 MP4）`);
           }
         }
-      }
       } else {
         if (f.size > MAX_IMG_BYTES) {
           skipMsgs.push(`${f.name}：单图超过 50MB，为防内存溢出已自动拦截`);
@@ -1367,7 +1372,7 @@
           const url = URL.createObjectURL(imgBlob);
           const img = await loadImageWithExif(imgBlob, url);
           imgCnt++;
-          items.push({ name: f.name, type: 'img', file: f, imgObj: img, thumbUrl: url, lastModified: f.lastModified, bypass: false });
+          items.push({ name: f.name || `照片_${Date.now()}.jpg`, type: 'img', file: f, imgObj: img, thumbUrl: url, lastModified: f.lastModified || Date.now(), bypass: false });
         } catch (err) {
           skipMsgs.push(`${f.name}：图片已损坏或浏览器暂不支持该格式`);
         }
@@ -1377,7 +1382,7 @@
     hideProgress();
 
     if (skipMsgs.length > 0) {
-      alert(`部分文件未导入（已自动保护跳过，不影响其余素材）：\n\n• ${skipMsgs.slice(0, 5).join('\n• ')}`);
+      alert(`部分文件未导入（已自动保护跳过）：\n\n• ${skipMsgs.slice(0, 5).join('\n• ')}`);
     }
     if (items.length > 0) {
       if (activeIdx === -1) activeIdx = 0;
@@ -1481,6 +1486,7 @@
   function removeItem(e, idx) {
     e.stopPropagation();
     pauseActiveVideo();
+    if (items[idx] && items[idx].holderEl) items[idx].holderEl.remove();
     items.splice(idx, 1);
     if (items.length === 0) {
       activeIdx = -1;
@@ -1494,11 +1500,11 @@
 
   function clearAll() {
     pauseActiveVideo();
+    items.forEach(it => { if (it.holderEl) it.holderEl.remove(); });
     items = []; activeIdx = -1;
     goHome();
   }
 
-  // ==================== 视频播放同步预览控制 ====================
   function pauseActiveVideo() {
     if (vidAnimId) { cancelAnimationFrame(vidAnimId); vidAnimId = null; }
     if (activeIdx >= 0 && items[activeIdx] && items[activeIdx].type === 'vid') {
@@ -1549,7 +1555,6 @@
     document.getElementById('vidTimeLabel').innerText = `${formatSec(vid.currentTime)} / ${formatSec(dur)}`;
   }
 
-  // ==================== 参数联动 ====================
   function syncVal(el, targetId) {
     const v = el.value;
     const suffix = (targetId === 'vStk') ? 'px' : ((targetId === 'vRot' || targetId === 'vTileAng') ? '°' : (targetId === 'vFont' ? '' : '%'));
@@ -1635,7 +1640,6 @@
   canvas.addEventListener('touchmove', e => { if (isDragging) { e.preventDefault(); updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
   canvas.addEventListener('touchend', () => isDragging = false);
 
-  // ==================== 核心 1:1 比例画布合成引擎 ====================
   function detectBestCorner(c, w, h) {
     const sw = 160, sh = Math.max(90, Math.round(160 * (h / w)));
     const tmp = document.createElement('canvas'); tmp.width = sw; tmp.height = sh;
@@ -1847,7 +1851,6 @@
       : `🖼️ 图片实时预览：${item.name}`;
   }
 
-  // ==================== 视频永久烧录导出 ====================
   function renderVideoBlob(item, onProgress) {
     return new Promise((resolve, reject) => {
       const vid = document.createElement('video');
