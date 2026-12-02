@@ -148,7 +148,7 @@
   .fan-top-bar { display: flex; justify-content: space-between; align-items: center; }
   .fan-badge { display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px; color: #090A0F; background: var(--gold-bright); }
   .fan-try-tip { font-size: 10px; color: var(--gold-bright); font-weight: 700; }
-  .fan-img-wrap { flex: 1; margin: 7px 0; border-radius: 7px; overflow: hidden; background: #0B0D13; border: 1px solid #222738; }
+  .fan-img-wrap { flex: 1; margin: 7px 0; border-radius: 7px; overflow: hidden; background: #0B0D13; border: 1px solid #2A3042; }
   .fan-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .fan-foot { font-size: 11px; font-weight: 700; color: var(--text-sec); display: flex; justify-content: space-between; }
 
@@ -235,7 +235,6 @@
   .thumb-actions { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
   .thumb-mini-btn { font-size: 11px; padding: 3px 5px; border-radius: 4px; border: 1px solid var(--border); background: #1E2230; color: var(--text-sec); cursor: pointer; }
 
-  /* 预览区域严格居中且不溢出裁切 */
   .canvas-area {
     flex: 1; min-height: 280px; width: 100%; max-width: 100%; overflow: hidden;
     display: flex; align-items: center; justify-content: center; padding: 14px;
@@ -425,7 +424,7 @@
 
       <div class="hero-cta-group">
         <button class="btn-hero-main" onclick="document.getElementById('mediaInput').click()">
-          🚀 导入图片 / 视频开始制作
+          ⚡ 导入图片 / 视频开始制作
         </button>
         <button class="btn-hero-sub" onclick="document.getElementById('folderInput').click()">
           📁 导入整个文件夹
@@ -446,10 +445,10 @@
       <div class="fan-showcase">
         <div class="fan-card fan-c1" onclick="loadSampleIntoEditor(0)">
           <div class="fan-top-bar">
-            <span class="fan-badge">小红书 3:4</span>
+            <span class="fan-badge">竖图 3:4</span>
             <span class="fan-try-tip">试用 →</span>
           </div>
-          <div class="fan-img-wrap"><img id="sampleImg0" alt="小红书图文水印样张"></div>
+          <div class="fan-img-wrap"><img id="sampleImg0" alt="图文水印样张"></div>
           <div class="fan-foot"><span>白字黑边 + 时间</span><span>JPG</span></div>
         </div>
 
@@ -519,7 +518,7 @@
     <div class="contact-banner">
       <div>
         <div class="contact-banner-title">💬 联系方式 & 定制合作 · 微信号：linshen_ai</div>
-        <div class="contact-banner-sub">支持企业官网、批量工具网页、小程序/DApp 前端或专属水印模板定制，点击右侧按钮一键复制微信号。</div>
+        <div class="contact-banner-sub">支持企业官网、批量工具网页、DApp 前端或专属水印模板定制，点击右侧按钮一键复制微信号。</div>
       </div>
       <button class="wechat-copy-btn" onclick="copyWechatId()">复制微信号 linshen_ai</button>
     </div>
@@ -585,7 +584,7 @@
       <div class="status-info" id="statusBar">微信：linshen_ai · 导出水印与预览位置 1:1 严格对齐</div>
       <div style="display:flex;gap:7px;flex-wrap:wrap;">
         <button class="btn-secondary" style="font-size:12px;" onclick="saveCurrentToAlbumOrFolder()">📱 保存当前(相册/选路径)</button>
-        <button class="btn-primary" id="exportBtn" onclick="exportBatch()">🚀 批量导出全部</button>
+        <button class="btn-primary" id="exportBtn" onclick="exportBatch()">📦 批量导出全部</button>
       </div>
     </div>
   </div>
@@ -937,55 +936,96 @@
       return c2.toDataURL('image/jpeg', 0.92);
     }
 
+    // 卡片 0：暗金质感海报构图 + 角落高对比签名
     document.getElementById('sampleImg0').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#1F2433'); bg.addColorStop(1, '#0F1117');
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#1B2030'); bg.addColorStop(0.55, '#121520'); bg.addColorStop(1, '#090A0F');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(251,191,36,0.16)'; g.beginPath(); g.arc(w*0.5, h*0.48, 120, 0, Math.PI*2); g.fill();
+      const glow = g.createRadialGradient(w*0.5, h*0.42, 16, w*0.5, h*0.42, 185);
+      glow.addColorStop(0, 'rgba(251,191,36,0.35)'); glow.addColorStop(1, 'rgba(251,191,36,0)');
+      g.fillStyle = glow; g.fillRect(0, 0, w, h);
+      g.fillStyle = '#1E2436'; g.fillRect(54, 105, w - 108, 255);
+      g.strokeStyle = 'rgba(251,191,36,0.45)'; g.lineWidth = 2; g.strokeRect(54, 105, w - 108, 255);
+      g.fillStyle = '#F8FAFC'; g.font = 'bold 28px sans-serif'; g.textAlign = 'center';
+      g.fillText('3:4 竖版高清样张', w*0.5, 225);
+      g.fillStyle = '#CBD5E1'; g.font = '17px sans-serif';
+      g.fillText('白字黑边 · 浅色深色都清晰', w*0.5, 265);
     }, (g, w, h) => {
-      g.textAlign = 'center'; g.font = 'bold 22px sans-serif';
-      g.strokeStyle = '#090A0F'; g.lineWidth = 4; g.fillStyle = '#FBBF24';
-      g.strokeText('微信 linshen_ai', w*0.5, h*0.84); g.fillText('微信 linshen_ai', w*0.5, h*0.84);
+      g.textAlign = 'right'; g.font = 'bold 22px sans-serif';
+      g.strokeStyle = '#090A0F'; g.lineWidth = 4.5; g.fillStyle = '#FBBF24';
+      g.strokeText('微信 linshen_ai', w - 28, h - 42); g.fillText('微信 linshen_ai', w - 28, h - 42);
     });
 
+    // 卡片 1：视频时间轴 + 播放标识 + 永久烧录水印
     document.getElementById('sampleImg1').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0F172A'); bg.addColorStop(1, '#1E293B');
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#131A2E'); bg.addColorStop(1, '#090B12');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(28, h - 42, w - 56, 5);
-      g.fillStyle = '#F59E0B'; g.fillRect(28, h - 42, (w - 56)*0.62, 5);
+      g.strokeStyle = 'rgba(251,191,36,0.22)'; g.lineWidth = 1.5;
+      for (let i = 1; i <= 4; i++) {
+        g.beginPath(); g.moveTo(40, h*0.18*i); g.lineTo(w-40, h*0.18*i); g.stroke();
+      }
+      g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(32, h - 56, w - 64, 7);
+      g.fillStyle = '#F59E0B'; g.fillRect(32, h - 56, (w - 64)*0.68, 7);
+      g.beginPath(); g.arc(32 + (w - 64)*0.68, h - 52.5, 8, 0, Math.PI*2); g.fillStyle = '#FDE68A'; g.fill();
     }, (g, w, h) => {
-      g.fillStyle = 'rgba(251,191,36,0.92)'; g.beginPath(); g.arc(w*0.5, h*0.44, 34, 0, Math.PI*2); g.fill();
-      g.fillStyle = '#090A0F'; g.beginPath(); g.moveTo(w*0.48, h*0.41); g.lineTo(w*0.55, h*0.44); g.lineTo(w*0.48, h*0.47); g.fill();
-      g.textAlign = 'center'; g.font = 'bold 21px sans-serif'; g.strokeStyle = '#000'; g.lineWidth = 4; g.fillStyle = '#FFFFFF';
-      g.strokeText('linshen_ai', w*0.5, h*0.78); g.fillText('linshen_ai', w*0.5, h*0.78);
+      g.fillStyle = 'rgba(251,191,36,0.95)'; g.beginPath(); g.arc(w*0.5, h*0.42, 42, 0, Math.PI*2); g.fill();
+      g.fillStyle = '#090A0F'; g.beginPath(); g.moveTo(w*0.482, h*0.385); g.lineTo(w*0.545, h*0.42); g.lineTo(w*0.482, h*0.455); g.fill();
+      g.textAlign = 'center'; g.font = 'bold 21px sans-serif'; g.strokeStyle = '#090A0F'; g.lineWidth = 4; g.fillStyle = '#FFFFFF';
+      g.strokeText('MP4 帧级烧录 · linshen_ai', w*0.5, h*0.74); g.fillText('MP4 帧级烧录 · linshen_ai', w*0.5, h*0.74);
     });
 
+    // 卡片 2：斜向平铺防盗网 + 中心卡片
     document.getElementById('sampleImg2').src = makeArt((g, w, h) => {
-      const bg = g.createLinearGradient(0, 0, w, h); bg.addColorStop(0, '#181B26'); bg.addColorStop(1, '#090A0F');
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#1B1F2E'); bg.addColorStop(1, '#0A0C12');
       g.fillStyle = bg; g.fillRect(0, 0, w, h);
-      g.strokeStyle = 'rgba(251,191,36,0.35)'; g.strokeRect(36, 46, w - 72, h - 92);
+      g.fillStyle = '#1E2436'; g.fillRect(68, 130, w - 136, h - 260);
+      g.strokeStyle = 'rgba(251,191,36,0.35)'; g.strokeRect(68, 130, w - 136, h - 260);
     }, (g, w, h) => {
-      g.save(); g.translate(w/2, h/2); g.rotate(-0.5);
-      g.textAlign = 'center'; g.font = 'bold 17px sans-serif'; g.fillStyle = 'rgba(251,191,36,0.48)';
-      for (let y = -200; y <= 200; y += 90) for (let x = -200; x <= 200; x += 170) g.fillText('linshen_ai', x, y);
+      g.save(); g.translate(w/2, h/2); g.rotate(-0.52);
+      g.textAlign = 'center'; g.font = 'bold 17px sans-serif';
+      g.strokeStyle = 'rgba(9,10,15,0.75)'; g.lineWidth = 3; g.fillStyle = 'rgba(251,191,36,0.62)';
+      for (let y = -260; y <= 260; y += 84) {
+        for (let x = -260; x <= 260; x += 155) {
+          g.strokeText('linshen_ai', x, y);
+          g.fillText('linshen_ai', x, y);
+        }
+      }
       g.restore();
     });
 
+    // 卡片 3：模拟视觉主体区域 + 避开主体的角落水印
     document.getElementById('sampleImg3').src = makeArt((g, w, h) => {
-      g.fillStyle = '#141722'; g.fillRect(0, 0, w, h);
-      g.strokeStyle = '#F59E0B'; g.lineWidth = 14; g.beginPath(); g.arc(w*0.5, h*0.54, 98, Math.PI, 0); g.stroke();
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#141824'); bg.addColorStop(1, '#090B10');
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      g.fillStyle = 'rgba(245,158,11,0.12)';
+      g.beginPath(); g.arc(w*0.5, h*0.52, 135, 0, Math.PI*2); g.fill();
+      g.strokeStyle = '#F59E0B'; g.lineWidth = 6;
+      g.beginPath(); g.arc(w*0.5, h*0.52, 92, 0, Math.PI*2); g.stroke();
+      g.fillStyle = '#F8FAFC'; g.font = 'bold 20px sans-serif'; g.textAlign = 'center';
+      g.fillText('核心主体区域', w*0.5, h*0.52 + 7);
     }, (g, w, h) => {
-      g.textAlign = 'left'; g.font = 'bold 19px sans-serif'; g.strokeStyle = '#090A0F'; g.lineWidth = 3.5; g.fillStyle = '#FBBF24';
-      g.strokeText('智能避主体', 24, 46); g.fillText('智能避主体', 24, 46);
+      g.textAlign = 'left'; g.font = 'bold 19px sans-serif';
+      g.strokeStyle = '#090A0F'; g.lineWidth = 4; g.fillStyle = '#FBBF24';
+      g.strokeText('避开主体 · linshen_ai', 24, 48); g.fillText('避开主体 · linshen_ai', 24, 48);
     });
 
+    // 卡片 4：频域盲水印溯源卡片
     document.getElementById('sampleImg4').src = makeArt((g, w, h) => {
-      g.fillStyle = '#10131C'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#1C2030'; g.fillRect(36, 40, w - 72, h - 80);
+      const bg = g.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#171B28'); bg.addColorStop(1, '#090A0F');
+      g.fillStyle = bg; g.fillRect(0, 0, w, h);
+      g.strokeStyle = 'rgba(251,191,36,0.25)'; g.lineWidth = 1;
+      for (let gx = 45; gx < w; gx += 45) { g.beginPath(); g.moveTo(gx, 0); g.lineTo(gx, h); g.stroke(); }
+      for (let gy = 45; gy < h; gy += 45) { g.beginPath(); g.moveTo(0, gy); g.lineTo(w, gy); g.stroke(); }
     }, (g, w, h) => {
-      g.save(); g.translate(w*0.5, h*0.55); g.rotate(-0.35);
-      g.strokeStyle = '#F59E0B'; g.lineWidth = 3; g.strokeRect(-115, -34, 230, 68);
-      g.textAlign = 'center'; g.font = 'bold 20px monospace'; g.fillStyle = '#FBBF24';
-      g.fillText('linshen_ai', 0, 8); g.restore();
+      g.save(); g.translate(w*0.5, h*0.5); g.rotate(-0.25);
+      g.fillStyle = 'rgba(18,20,28,0.88)'; g.fillRect(-135, -42, 270, 84);
+      g.strokeStyle = '#FBBF24'; g.lineWidth = 2.5; g.strokeRect(-135, -42, 270, 84);
+      g.textAlign = 'center'; g.font = 'bold 19px monospace'; g.fillStyle = '#FBBF24';
+      g.fillText('BLIND ID: linshen_ai', 0, 7); g.restore();
     });
   }
 
@@ -1972,7 +2012,7 @@
 
     hideProgress();
     btn.disabled = false;
-    btn.innerText = '🚀 批量导出全部';
+    btn.innerText = '📦 批量导出全部';
     document.getElementById('statusBar').innerText = `✅ 导出完成！成功 ${fileKeys.length} 份` + (failedList.length ? `（跳过异常 ${failedList.length} 份）` : '');
     if (failedList.length > 0) {
       alert(`以下文件导出时遇到浏览器编码兼容问题已自动跳过：\n• ${failedList.join('\n• ')}`);
