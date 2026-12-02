@@ -163,7 +163,6 @@
     display: none; flex: 1; grid-template-columns: 265px 1fr 380px; gap: 14px;
     padding: 14px 18px; max-width: 1580px; width: 100%; margin: 0 auto;
   }
-  @media (max-width: 1120px) { #editorView { grid-template-columns: 1fr; padding: 10px 10px 84px; } }
 
   .panel {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -280,6 +279,41 @@
     font-size: 11px; font-weight: 600; color: var(--text-sec); cursor: pointer; background: var(--surface);
   }
   .r-chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+  /* ==================== 移动端顺滑滑动专项修复 ==================== */
+  @media (max-width: 1120px) {
+    #editorView {
+      grid-template-columns: 1fr;
+      padding: 10px 10px 96px;
+      gap: 12px;
+      overflow: visible;
+    }
+    .panel {
+      overflow: visible;
+    }
+    .thumb-list {
+      max-height: 210px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .canvas-area {
+      min-height: 270px;
+      touch-action: pan-y;
+    }
+    .ctrl-scroll {
+      max-height: none !important;
+      overflow-y: visible !important;
+      padding: 14px 12px;
+      gap: 14px;
+    }
+    .f-row {
+      margin-bottom: 11px;
+      min-height: 34px;
+    }
+    input[type="range"] {
+      touch-action: pan-y;
+      height: 24px;
+    }
+  }
 
   /* ==================== 弹窗样式 ==================== */
   .modal-bg {
@@ -1636,8 +1670,18 @@
   canvas.addEventListener('mousedown', e => { isDragging = true; updateCanvasDrag(e.clientX, e.clientY); });
   window.addEventListener('mousemove', e => { if (isDragging) updateCanvasDrag(e.clientX, e.clientY); });
   window.addEventListener('mouseup', () => isDragging = false);
-  canvas.addEventListener('touchstart', e => { isDragging = true; updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY); });
-  canvas.addEventListener('touchmove', e => { if (isDragging) { e.preventDefault(); updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY); } }, { passive: false });
+  canvas.addEventListener('touchstart', e => {
+    if (wmMode === 'single' && parseInt(document.getElementById('wmCount').value) === 1) {
+      isDragging = true;
+      updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  });
+  canvas.addEventListener('touchmove', e => {
+    if (isDragging) {
+      e.preventDefault();
+      updateCanvasDrag(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: false });
   canvas.addEventListener('touchend', () => isDragging = false);
 
   function detectBestCorner(c, w, h) {
