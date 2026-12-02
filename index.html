@@ -1300,50 +1300,54 @@
         if (isVid && vidCnt >= 1) { skipMsgs.push(`${f.name}：免费版单次限 1 条视频`); continue; }
       }
 
-      if (isVid) {
+  if (isVid) {
         if (f.size > MAX_VID_BYTES) {
-          skipMsgs.push(`${f.name}：文件超过 500MB，为防浏览器内存崩溃已跳过，建议先拆分视频`);
+          skipMsgs.push(`${f.name}：文件超过 500MB，为防浏览器内存崩溃已跳过`);
           continue;
         }
+        let tempHolder = null;
         try {
           const url = URL.createObjectURL(f);
           const vid = document.createElement('video');
-          vid.src = url;
           vid.muted = true;
           vid.playsInline = true;
-          vid.setAttribute('webkit-playsinline', 'true');
-          vid.preload = 'metadata';
+          vid.setAttribute('playsinline', '');
+          vid.setAttribute('webkit-playsinline', '');
+          vid.preload = 'auto';
+
+          // iOS Safari 必须将 video 挂载进页面 DOM 才会真正解码本地 blob 视频
+          tempHolder = document.createElement('div');
+          tempHolder.style.cssText = 'position:fixed;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;';
+          tempHolder.appendChild(vid);
+          document.body.appendChild(tempHolder);
+
+          vid.src = url;
+          vid.load();
 
           await new Promise((res, rej) => {
-            const timer = setTimeout(() => rej(new Error('TIMEOUT')), 12000);
+            const timer = setTimeout(() => rej(new Error('TIMEOUT')), 15000);
+            vid.onloadeddata = () => { clearTimeout(timer); res(); };
             vid.onloadedmetadata = () => {
-              // iOS 微信禁止未播放前后台 seek，静音瞬间播放一帧再暂停即可解锁首帧画面
-              vid.play().then(() => {
-                vid.pause();
-                clearTimeout(timer);
-                res();
-              }).catch(() => {
-                clearTimeout(timer);
-                res();
-              });
+              if (vid.videoWidth > 0) { clearTimeout(timer); res(); }
             };
             vid.onerror = () => { clearTimeout(timer); rej(new Error('UNSUPPORTED_CODEC')); };
           });
 
-          // 关键校验：拦截电脑或微信里仅有音轨、视频画面轨为 0x0 (H.265/HEVC) 的文件
           if (!vid.videoWidth || !vid.videoHeight) {
             throw new Error('H265_NO_VIDEO_TRACK');
           }
 
           vidCnt++;
-          items.push({ name: f.name, type: 'vid', file: f, videoEl: vid, thumbUrl: null, lastModified: f.lastModified, bypass: false });
+          items.push({ name: f.name, type: 'vid', file: f, videoEl: vid, holderEl: tempHolder, thumbUrl: null, lastModified: f.lastModified, bypass: false });
         } catch (err) {
+          if (tempHolder) tempHolder.remove();
           if (err.message === 'H265_NO_VIDEO_TRACK') {
-            skipMsgs.push(`${f.name}：该视频为 H.265(HEVC) 编码，当前浏览器无法解码画面（仅有声音）。请用剪映导出为标准 H.264 编码的 MP4 后再导入`);
+            skipMsgs.push(`${f.name}：该视频为 H.265(HEVC) 编码，浏览器无法解码画面（仅有声音）。请先用剪映导出为标准 H.264 MP4`);
           } else {
-            skipMsgs.push(`${f.name}：当前浏览器暂不支持直接解码该视频（手机微信用户请点右上角「•••」用默认浏览器/Safari打开，或先用剪映转为标准 H.264 MP4）`);
+            skipMsgs.push(`${f.name}：iOS 浏览器无法直接解析该视频编码（请先用手机剪映导出为标准 MP4 后再试）`);
           }
         }
+      }
       } else {
         if (f.size > MAX_IMG_BYTES) {
           skipMsgs.push(`${f.name}：单图超过 50MB，为防内存溢出已自动拦截`);
